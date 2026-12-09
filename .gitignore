@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+results_reproduced/
+figures_reproduced/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk

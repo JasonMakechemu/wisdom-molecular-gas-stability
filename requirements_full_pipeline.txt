@@ -1,0 +1,7 @@
+-r requirements.txt
+astropy
+uncertainties
+photutils
+jampy
+spectral-cube
+radio-beam

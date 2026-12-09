@@ -1,0 +1,1144 @@
+% mnras_template.tex
+%
+% LaTeX template for creating an MNRAS paper
+%
+% v3.0 released 14 May 2015
+% (version numbers match those of mnras.cls)
+%
+% Copyright (C) Royal Astronomical Society 2015
+% Authors:
+% Keith T. Smith (Royal Astronomical Society)
+
+% Change log
+%
+% v3.2 July 2023
+%	Updated guidance on use of amssymb package
+% v3.0 May 2015
+%    Renamed to match the new package name
+%    Version number matches mnras.cls
+%    A few minor tweaks to wording
+% v1.0 September 2013
+%    Beta testing only - never publicly released
+%    First version: a simple (ish) template for creating an MNRAS paper
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Basic setup. Most papers should leave these options alone.
+\documentclass[fleqn,usenatbib]{mnras}
+
+% MNRAS is set in Times font. If you don't have this installed (most LaTeX
+% installations will be fine) or prefer the old Computer Modern fonts, comment
+% out the following line
+\usepackage{newtxtext,newtxmath}
+% Depending on your LaTeX fonts installation, you might get better results with one of these:
+%\usepackage{mathptmx}
+%\usepackage{txfonts}
+
+% Use vector fonts, so it zooms properly in on-screen viewing software
+% Don't change these lines unless you know what you are doing
+\usepackage[T1]{fontenc}
+
+% Allow "Thomas van Noord" and "Simon de Laguarde" and alike to be sorted by "N" and "L" etc. in the bibliography.
+% Write the name in the bibliography as "\VAN{Noord}{Van}{van} Noord, Thomas"
+\DeclareRobustCommand{\VAN}[3]{#2}
+\let\VANthebibliography\thebibliography
+\def\thebibliography{\DeclareRobustCommand{\VAN}[3]{##3}\VANthebibliography}
+
+%%%%% AUTHORS - PLACE YOUR OWN PACKAGES HERE %%%%%
+
+% Only include extra packages if you really need them. Avoid using amssymb if newtxmath is enabled, as these packages can cause conflicts. newtxmatch covers the same math symbols while producing a consistent Times New Roman font. Common packages are:
+\usepackage{tabularx}
+\usepackage{graphicx}	% Including figure files
+\usepackage{amsmath}	% Advanced maths commands
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage[utf8]{inputenc}   % Or \usepackage{fontspec} for XeLaTeX
+\usepackage{capt-of}   % For captions outside of floating
+%\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{siunitx}
+\usepackage{caption}
+\setcounter{secnumdepth}{2}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%% AUTHORS - PLACE YOUR OWN COMMANDS HERE %%%%%
+
+% Please keep new commands to a minimum, and use \newcommand not \def to avoid
+% overwriting existing commands. Example:
+%\newcommand{\pcm}{\,cm$^{-2}$}	% per cm-squared
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%% TITLE PAGE %%%%%%%%%%%%%%%%%%%
+
+% Title of the paper, and the short title which is used in the headers.
+% Keep the title short and informative.
+\title[WISDOM XX. Molecular gas stability in ETGs]{WISDOM Project -- XX. Dynamical stability of molecular gas discs in seven early-type galaxies}
+
+% The list of authors, and the short list which is used in the headers.
+% If you need two or more lines of authors, add an extra line using \newauthor
+\author[Makechemu et al.]{Jason Shingirai Makechemu,$^{1,2}$\thanks{E-mail: j.makechemu@lancaster.ac.uk, jsmakechemu@gmail.com}
+    Thomas G.\ Williams,$^{2}$\thanks{E-mail: thomas.williams@physics.ox.ac.uk,
+    thomas.g.williams@manchester.ac.uk}
+    Martin Bureau,$^{2}$
+    Jindra Gensior,$^{3}$\newauthor
+    Fu-Heng Liang,$^{4}$
+    Timothy A.\ Davis,$^{5}$
+    Pandora Dominiak,$^{2}$
+    Jacob S.\ Elford,$^{6}$
+    Federico Lelli,$^{7}$\newauthor
+    Lijie Liu$^{8}$
+    and Ilaria Ruffa$^{5,7,9}$
+    \\
+    % List of institutions
+    $^{1}$Physics Department, Lancaster University, Lancaster, LA1~4YB, UK\\
+    $^{2}$Sub-department of Astrophysics, Department of Physics, University of Oxford, Keble Road, Oxford OX1~3RH, UK\\
+    $^{3}$Institute for Astronomy, University of Edinburgh, Royal Observatory, Blackford Hill, Edinburgh EH9~3HJ, UK\\
+    $^{4}$Astronomisches Rechen-Institut, Zentrum für Astronomie der Universität Heidelberg,\\
+    Mönchhofstraße 12--14, D-69120 Heidelberg, Germany\\
+    $^{5}$Cardiff Hub for Astrophysics Research \&\ Technology, School of Physics \&\ Astronomy, Cardiff University, Queens Buildings, Cardiff, CF24~3AA, UK\\
+    $^{6}$Instituto de Estudios Astrof\'{i}sicos, Facultad de Ingenier\'{i}a y Ciencias, Universidad Diego Portales,\\
+    Av.\ Ej\'{e}rcito Libertador 441, Santiago, Chile\\
+    $^{7}$INAF, Arcetri Astrophysical Observatory, Largo Enrico Fermi 5, I-50125 Florence, Italy\\
+    $^{8}$DTU-Space, Technical University of Denmark, Elektrovej 327, DK-2800 Kgs.\ Lyngby, Denmark\\
+    $^{9}$INAF, Istituto di Radioastronomia, via Piero Gobetti 101, I-40129 Bologna, Italy\\
+    }
+% These dates will be filled out by the publisher
+\date{Accepted XXX. Received YYY; in original form ZZZ}
+
+% Enter the current year, for the copyright statements etc.
+\pubyear{2026}
+
+% Don't change these lines
+\begin{document}
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{LastPage}}
+\maketitle
+
+% Abstract of the paper
+\begin{abstract}
+Gas-rich early-type galaxies (ETGs) can exhibit low star-formation efficiencies despite substantial molecular reservoirs. We investigate the dynamical stability of molecular gas in seven ETGs from the mm-Wave Interferometric Survey of Dark Object Masses (WISDOM), using spatially resolved Atacama Large Millimeter/submillimeter Array (ALMA) carbon monoxide (CO) observations at $16$--$71$\,pc resolution and stellar dynamical models. Applying a conventional stellar--gas disc stability prescription to a pressure-supported spheroid yields stellar Toomre parameters close to unity irrespective of the gas properties. We instead evaluate the gaseous Toomre parameter $Q_\mathrm{g}$ in the full stellar and black-hole potential. Within the adopted disc boundaries and outside the black-hole spheres of influence, fiducial median $Q_\mathrm{g}$ values span $1.7$--$50$, with more than $98$ per cent of measured spaxels above unity in each galaxy. Sensitivity tests support elevated stability in the systems with reliable beam-smearing corrections; NGC~0383 is marginally stable and the NGC~4697 estimate is an upper limit. At matched physical radii, the epicyclic frequencies exceed the median of Physics at High Angular resolution in Nearby GalaxieS (PHANGS) star-forming galaxies by factors of $3.1$--$5.6$, remaining $3.0$--$5.3$ times higher at matched resolution. For our effective-line-width estimator, $Q_\mathrm{g}\propto\kappa/T_\mathrm{peak}$, linking the inferred stability to the potential and variation at fixed radius to CO peak brightness. Optical images provide context for known bars, but do not establish their dynamical contribution. The results support the dynamical premise of morphological quenching, without establishing high $Q_\mathrm{g}$ as the sole cause of inefficient star formation.
+\end{abstract}
+
+% Select between one and six entries from the list of approved keywords.
+% Don't make up new ones.
+\begin{keywords}
+ISM: general -- ISM: structure -- galaxies: elliptical and lenticular -- galaxies: ISM
+\end{keywords}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%% BODY OF PAPER %%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+
+Molecular gas is the immediate reservoir for star formation, but its presence does not guarantee efficient conversion into stars. In nearby early-type galaxies (ETGs), molecular gas is detected in approximately a quarter of systems \citep{Young2011,Davis2019}. Many gas-rich ETGs have lower star-formation efficiencies than typical star-forming discs, although star formation can be substantial in some lenticular galaxies and can vary strongly within individual systems \citep{Davis2014,Davis2022,RuffaDavis2024,Williams2025,Lu2025}. We define the molecular-gas star-formation efficiency (SFE) as the star-formation rate (SFR) divided by the molecular gas mass, $\mathrm{SFE}=\mathrm{SFR}/M_\mathrm{mol}$, the reciprocal of the molecular depletion time \citep{Leroy2008,Kennicutt2012}.
+
+The formation and survival of giant molecular clouds (GMCs) depend on both their internal physics and their larger dynamical environment \citep{GaoSolomon2004,McKee2007,Dobbs2011,Gensior2020}. Whereas the Jeans criterion describes gravitational instability in an idealised non-rotating medium \citep{Jeans1902,BinneyTremaine2008}, the Toomre criterion describes the response of a thin, rotating disc to local axisymmetric perturbations \citep{Safronov1960,Toomre1964}. The gas Toomre parameter $Q_\mathrm{g}$ depends on gas surface density, velocity dispersion and epicyclic frequency. High values indicate resistance to axisymmetric fragmentation within this approximation, not necessarily the absence of cloud-scale star formation. Coupled stellar--gas stability prescriptions describe the joint gravitational response of rotating disc components \citep{WangSilk1994,Romeo1992,Romeo2011}; their direct application to a pressure-supported stellar spheroid is problematic.
+
+Morphological quenching proposes that a centrally concentrated stellar mass distribution can suppress fragmentation of a cold gas disc through its gravitational potential \citep{Martig2009,Liu2019,Gensior2020,Gensior2021}. An important observational question is whether the high stability inferred in such galaxies is primarily associated with their gas properties or with the potential. The latter predicts enhanced epicyclic frequencies at comparable physical radii. Recent work also emphasises that galactic shear and cloud-scale dynamics can regulate star formation even when disc-scale Toomre parameters are high \citep{Lu2024,Porter2026}. Thus a test of the dynamical premise of morphological quenching is distinct from establishing the cause of a low SFE.
+
+The Atacama Large Millimeter/submillimeter Array (ALMA) enables resolved carbon monoxide (CO) studies on scales comparable to individual GMCs in nearby galaxies. The Physics at High Angular resolution in Nearby GalaxieS (PHANGS) survey provides a reference sample of nearby star-forming discs \citep{Leroy2021a,Leroy2021b,Lang2020}. The mm-Wave Interferometric Survey of Dark Object Masses (WISDOM) was designed to constrain supermassive black hole (SMBH) masses from molecular-gas kinematics \citep{Davis2013,North2019,Smith2021,Ruffa2023}; its high-resolution observations also enable studies of molecular gas structure and dynamics \citep{Liu2021,Davis2022,Choi2023,Choi2024,Williams2023,Williams2025}.
+
+Here we measure $Q_\mathrm{g}$ across the molecular discs of seven WISDOM ETGs at approximately $16$--$71$\,pc resolution. We evaluate individual spatial pixels (spaxels), each associated with a CO spectrum, while accounting for the non-independence of neighbouring spaxels within a synthesised beam. We test the applicability of stellar--gas stability prescriptions, the sensitivity of the gas stability to beam smearing and stellar self-gravity, and the relative roles of the gas observables and the gravitational potential. We compare the inferred epicyclic frequencies with those of PHANGS galaxies at matched physical radii and examine archival optical images to place the gas measurements in their morphological context. The optical comparison is qualitative; our axisymmetric dynamical models cannot isolate the effects of stellar bars.
+
+Section~\ref{sec:ObsDataReduc} describes the observations and sample, Section~\ref{sec:Params} the stability formalism and measurements, Section~\ref{sec:Results} the results, and Section~\ref{sec:discussion} their interpretation and limitations. Section~\ref{sec:conclusions} summarises our findings.
+
+\section{Observations and sample}
+\label{sec:ObsDataReduc}
+
+To quantify the dynamical stability of a molecular gas disc via the Toomre parameter, we require spatially resolved measurements of its molecular gas mass surface density, velocity dispersion, and the underlying gravitational potential. The WISDOM ALMA observations and associated stellar mass models provide precisely these ingredients, at GMC scale.
+
+Our galaxy sample is the same as that of \citet{Williams2023} and it overlaps with that of \citet{Davis2022}, so we provide only a brief overview of it here.
+
+Our sample is limited to seven ETGs that were mapped in $^{12}$CO($J$=2-1) or $^{12}$CO($J$=3-2) at sub-GMC spatial resolutions with ALMA by the WISDOM survey, and that have multi-Gaussian expansion (MGE; \citealt{Emsellem1994,Cappellari2002}) models of their stellar mass distributions. The Hubble $T$-type is a numerical encoding of visual galaxy morphology: negative values denote early-type systems (ellipticals and lenticulars), while progressively larger positive values denote later-type spirals and irregulars. Table~\ref{tab:FundamentalParams} lists the HyperLEDA $T$ values and their uncertainties \citep{Makarov2014}; the original visual classifications based on \textit{Hubble Space Telescope} (\textit{HST}) images are discussed by \citet{Davis2022}. Five objects also belong to the ATLAS$^\mathrm{3D}$ early-type survey sample \citep{Cappellari2011}; NGC~0383 lies beyond its distance limit and NGC~1574 outside its declination range. This combination of high-resolution molecular gas data and well-constrained stellar mass models is essential for constructing spatially resolved stability maps in which the gravitational potential is known.
+
+Parameters of the galaxies relevant to this work are listed in Table~\ref{tab:FundamentalParams}. For galaxies with both WISDOM and ATLAS$^\mathrm{3D}$ MGE models, we use the WISDOM models as they are fitted to higher spatial resolution Hubble Space Telescope (HST) images. NGC~3607 and NGC~4435 both have solely an ATLAS$^\mathrm{3D}$ MGE model. \citet{Williams2023} quantified the difference between the ATLAS$^\mathrm{3D}$ and WISDOM MGE models of NGC~4697, finding a ratio of $1.0^{+0.3}_{-0.2}$ for the mass enclosed within a spherical radius of $20\mathrm{arcsec}$, where the uncertainties largely reflect the calibrations of the \textit{HST} and Sloan Digital Sky Survey data used, thus indicating a good agreement. The WISDOM MGE models however often have a number of narrower Gaussian components, reflecting the higher angular resolutions of the \textit{HST} data \citep{Williams2023}.
+
+\begin{table*}
+  \centering
+  \caption{Basic properties of the sample galaxies and associated ALMA datasets.}
+  \label{tab:FundamentalParams}
+    \begin{tabular}{lccccccccl}
+    \hline
+    Galaxy & Distance & Resolution & Spaxel size & $T_\mathrm{Hubble}$ & $R_\mathrm{e}$ & $\log(M_\ast/\mathrm{M_{\odot}})$ & $\log(\mathrm{SFR}/\mathrm{M_{\odot}~yr^{-1}})$ & $R_\mathrm{SoI}$ & MGE ref.\\
+    & (Mpc) & (pc) & (pc) & & (kpc) & & & (pc) & \\
+    (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10)\\
+    \hline
+    NGC~0383 & $66.6$ & $62.4$ & $16.1$ & $-2.9 \pm 0.6$ & $3.55$ & $11.8 \pm 0.1$ & $\phantom{-}0.001\pm0.2$ & $82 \pm 15$ & \citet{North2019}\\
+    NGC~0524 & $23.3$ & $51.7$ & $16.5$ & $-1.2 \pm 0.6$ & $2.67$ & $11.4 \pm 0.1$ & $-0.56\phantom{1}\pm0.2$ & $73$ & \citet{Smith2019}\\
+    NGC~1574 & $19.9$ & $20.8$ & $\phantom{1}6.2$ & $-2.9 \pm 0.5$ & $2.03$ & $10.8 \pm 0.1$ & $-0.1\phantom{01}\pm0.2$ & $12$ & \citet{Ruffa2023}\\
+    NGC~3607 & $22.2$ & $70.5$ & $21.5$ & $-3.2 \pm 1.4$ & $2.36$ & $11.3 \pm 0.1$ & $-0.54\phantom{1}\pm0.2$ & $11 \pm 4$ & \citet{Scott2013}\\
+    NGC~4429 & $16.5$ & $16.1$ & $\phantom{1}5.3$ & $-0.8 \pm 1.5$ & $3.91$ & $11.2 \pm 0.1$ & $-0.84\phantom{1}\pm0.2$ & $15$ & \citet{Davis2018}\\
+    NGC~4435 & $16.7$ & $55.4$ & $16.2$ & $-2.1 \pm 0.5$ & $2.31$ & $10.7 \pm 0.1$ & $-0.84\phantom{1}\pm0.2$ & $1.3 \pm 0.2$ & \citet{Scott2013} \\
+    NGC~4697 & $11.4$ & $36.2$ & $11.1$ & $-4.5 \pm 0.8$ & $2.18$ & $11.1 \pm 0.1$ & $-1.08\phantom{1}\pm0.2$ & $27.1$ & \citet{Davis2017}\\
+    \hline
+    \end{tabular}
+  \newline
+  Notes:
+  (1) Galaxy.
+  (2) Galaxy distance \citep{Steer2017}.
+  (3) ALMA data cube spatial resolution, i.e.\ full-width at half-maximum of the circular (round) synthesised beam.
+  (4) ALMA data cube spaxel size.
+  (5) Galaxy numerical Hubble type (HyperLeda; \citealt{Makarov2014}).
+  (6) Galaxy effective (i.e.\ half-light) radius (Two Micron All Sky Survey; \citealt{Jarrett2000}).
+  (7) Galaxy total stellar mass: NGC~0383 from MASSIVE (\citealt{Ma2014});
+  NGC~0524 and NGC~1574 from z0MGS (\citealt{Leroy2019}); and
+  NGC~3607, NGC~4429, NGC~4435, and NGC~4697 from
+  ATLAS$^{\rm 3D}$ (\citealt{Cappellari2011}).
+  (8) Galaxy total SFR (\citealt{Davis2022}; compiled from
+  \citealt{Davis2014}, \citealt{Davis2016}, and \citealt{Leroy2019}).
+  (9) Estimated radius of the galaxy SMBH SoI. We note (as the authors state)
+  that the measured SMBH mass (and in turn SoI) of NGC~4435 is significantly
+  smaller than that expected from most SMBH--galaxy correlations.
+  (10) Source of the MGE model and $R_\mathrm{SoI}$ estimate
+  (except for NGC~3607 and NGC~4435, for which $R_\mathrm{SoI}$ is evaluated
+  with error propagation in Section~\ref{sec:SoI}).
+  Distances, effective radii, and SoI radii are published without uncertainties
+  in the original works (except for NGC~0383), so no uncertainty is listed here.
+  The quoted stellar-mass and SFR uncertainties are those adopted in the
+  source compilation; systematic uncertainties associated with the different
+  stellar-mass estimation methods are not included.
+\end{table*}
+
+The WISDOM data used here were reduced in a manner similar to that of the PHANGS survey data, using the PHANGS-ALMA pipeline discussed at length by \citet{Leroy2021a}; reducing the data in a manner similar to PHANGS ensures methodological consistency when later comparing our ETGs to nearby star-forming galaxies. We encourage readers to refer to that paper for specifics, but see also \citet{Williams2023} and the short description below. All available ALMA observing tracks---individual scheduled observing sessions producing calibrated visibility measurements---were included for each target. This generally includes 12-m array data as well as lower-resolution 7-m Atacama Compact Array (ACA) data, but not total power data. This is nevertheless unlikely to be a concern for the total absolute flux levels, as the maximum extents of the CO discs are much smaller than the maximum recoverable scales of the ACA observations. The exceptions are NGC~4429 and NGC~4697, which at the time of analysis only had 12-m array data, but these galaxies are reasonably compact in CO.
+
+In short, for each galaxy the continuum emission was subtracted from the calibrated visibilities in the $uv$ plane prior to imaging. A data cube was then produced using the PHANGS-ALMA pipeline (\citealt{Leroy2021a}), imaging using Briggs visibility weighting with a robust parameter of $0.5$ \citep{Briggs1995,Leroy2021a}. This weighting balances the sensitivity to faint emission favoured by natural weighting against the finer angular resolution generally obtained with uniform weighting; the robust parameter sets the compromise. Following the pipeline's standard two-stage deconvolution approach, this cube was first cleaned to a threshold of four times the root-mean-square (RMS) noise (measured in line-free regions of the cube) using multi-scale \texttt{clean}, and then cleaned to a final depth of approximately one time the RMS noise using single-scale \texttt{clean}. The cleaned cube was then convolved to a circular (round) synthesised beam (see Section~6.2 of \citealt{Leroy2021a}). The spatial resolution and spaxel size of each resulting cube are listed in Table~\ref{tab:FundamentalParams}.
+
+\citet{Williams2023} used these same data cubes with `strict' masks (including only high-confidence emission at the expense of slightly lower completeness) to create moment maps that are less noisy than usual. This is especially advantageous for the effective line widths. These are the maps used in this paper: line-of-sight integrated intensity (moment~0), luminosity-weighted mean line-of-sight velocity (moment~1), and luminosity-weighted effective line-of-sight velocity width (a non-parametric estimate of the luminosity-weighted line-of-sight velocity dispersion; see Eq.~A7 of \citealt{Heyer2001}) maps. These moment maps provide the directly observed gaseous quantities entering the Toomre analysis: the molecular gas mass surface density (via the zeroth moment) and a proxy for velocity dispersion (via the effective velocity width). The mean velocity map is used to estimate the local velocity gradient and hence the beam-smearing contribution to the line widths, and the data cubes and their 3D strict masks are used to forward model that contribution (Section~\ref{subsubsec:moleculargasdispersion}). Figure~\ref{fig:DerivedProducts} illustrates these data products for NGC~0524. Appendix~\ref{app:optical} includes the corresponding CO maps and optical context for all seven galaxies. The CO maps use the same data products as Fig.~1 of \citet{Williams2023}.
+
+In one galaxy, NGC~1574, the strict moment maps contain isolated noise features across the field of view: $20$ per cent of pixels at radii beyond $1.5$ times the CO disc radius carry non-zero integrated intensity, compared with a filling factor of $64$ per cent within the disc. Assuming the same density of noise features inside the disc, up to $\approx30$ per cent of the NGC~1574 spaxels analysed could be noise. We retain these spaxels, as they cannot be separated individually from genuine emission, and treat the NGC~1574 statistics with corresponding caution. The other six galaxies have background filling factors of $\leq1.3$ per cent.
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=\textwidth]{derived_products_ngc0524.pdf}
+  \caption{Example of the data used in this study, for the galaxy NGC~0524. \textbf{Left:} Line-of-sight integrated intensity (moment~0) map (in $\mathrm{K~km~s^{-1}}$). \textbf{Centre:} Intensity-weighted mean line-of-sight velocity (moment~1), relative to a reference velocity (in $\mathrm{km~s^{-1}}$). \textbf{Right:} Luminosity-weighted effective line-of-sight velocity width map (in $\mathrm{km~s^{-1}}$).}
+  \label{fig:DerivedProducts}
+
+\end{figure*}
+
+
+\subsection{Optical morphology and registration}
+\label{sec:optical_registration}
+For morphological context, we retrieved public, geometrically corrected \textit{HST} science images from the Mikulski Archive for Space Telescopes (MAST). The adopted filters are F814W for NGC~0383, NGC~0524 and NGC~4435; F606W for NGC~1574 and NGC~4429; F555W for NGC~3607; and F850LP for NGC~4697. The first six images are from the Wide Field and Planetary Camera 2 (WFPC2) and the last from the Wide Field Channel (WFC) of the Advanced Camera for Surveys (ACS). These broadband images trace the projected optical light distribution, including the effects of dust extinction; they are not stellar mass maps, nor are the different filters intended to provide a uniform photometric comparison. They are used solely to contextualise the ALMA measurements and are independent of the adopted stellar MGE models in the sense that the new image registration does not refit or modify those models.
+
+The optical and CO data were placed on a common north-up, east-left sky grid using their celestial world coordinate systems (WCS). The maps are displayed in the observed sky plane; the inclination correction used in the calculation of $\Sigma_\mathrm{g}$ is not applied again to the displayed $Q_\mathrm{g}$ values. The origin is the analysis centre, approximated by the position of the minimum of the saved deprojected radial-coordinate array. The optical surface-brightness maximum is estimated from the image smoothed with a Gaussian of standard deviation approximately $0.08$~arcsec within $3$~arcsec of this origin (with a minimum smoothing width of one display pixel). It is a photometric marker, not an independent determination of the nucleus. The Flexible Image Transport System (FITS) reference coordinate is likewise not necessarily the galaxy centre. Invalid optical pixels are masked using the available weight information and science-image validity; the CO masks and original science arrays are retained. The common display sampling does not increase the intrinsic resolution of either instrument.
+
+The archive WCS solutions for NGC~1574 and NGC~4429 (WFPC2 F606W, programme 5446, exposures \texttt{u29r0r01t} and \texttt{u29r4001t}, respectively) produced conspicuous initial optical peak displacements of approximately $4.12$ and $9.71$~arcsec relative to the analysis centres. In both cases the adopted analysis centres agree with the published coordinates to within $0.04$~arcsec \citep{Ruffa2023,Davis2018}. We therefore checked the optical astrometry using foreground reference sources from Gaia Data Release 3 (DR3) \citep{GaiaDR3_2023}, propagating their catalogue positions to the HST observation epoch using their available proper motions. Candidate counterparts were inspected visually, and their centroids refined using elliptical Moffat profiles with different fitting apertures and central-pixel masks. Incorrect or ambiguous identifications were excluded, as was a severely saturated star in NGC~1574. We then applied a translation to the optical WCS reference pixel only, using the component-wise median difference between observed and predicted reference-star pixel positions. No image was shifted to force its galaxy light peak to coincide with the gas centre, and no rotation or distortion correction was fitted.
+
+For NGC~1574, two retained stars yield a translation of $(\Delta x,\Delta y)=(+76.89,-12.08)$~pixels in the native drizzled image; for NGC~4429, three stars yield $(-136.20,+167.13)$~pixels. The two-dimensional root-mean-square residuals of the fitted stars are $0.083$ and $0.142$~arcsec, respectively; leave-one-out residuals have RMS values of $0.166$ and $0.186$~arcsec. These are internal consistency diagnostics based on sparse reference-star samples, not independently validated uncertainties in the absolute astrometry. In particular, a residual rotation or distortion cannot be excluded. The registered optical images cover approximately $99.93$ and $99.51$ per cent of the sampled positive CO-intensity footprint, respectively. The remaining optical-peak displacements are $1.01$~arcsec ($\approx97$~pc) in NGC~1574 and $0.25$~arcsec ($\approx20$~pc) in NGC~4429. An alternative F606W exposure of NGC~1574 (\texttt{u29r0r02t}, from the same programme) did not yield sufficient reliable reference-star matches to establish a separate registration, so the first exposure is retained. The NGC~1574 image is consequently used only for qualitative morphological context (Section~\ref{subsec:optical_morphology}). For the other five galaxies we retain the archive WCS; their optical registration has not been independently calibrated against Gaia. The alignment procedure is confined to the supplementary optical imaging and does not change the ALMA measurements, the adopted disc geometry, the stellar potential or any calculated stability parameter.
+
+
+The complete optical and CO context and the scale-matched optical--stability maps are presented in Appendix~\ref{app:optical}.
+
+\section{Stability formalism and measurements}
+\label{sec:Params}
+
+To evaluate the stability of the molecular gas, we require measurements of the molecular gas mass surface density $\Sigma_\mathrm{g}$, in-plane molecular gas velocity dispersion $\sigma_\mathrm{g}$, and the epicyclic frequency $\kappa$ of the total potential. To assess the stellar contribution we additionally require the stellar mass surface density $\Sigma_\ast$, the stellar mass volume density in the equatorial plane $\rho_{\ast,0}$, and the in-plane stellar velocity dispersion $\sigma_\ast$. In this section, we describe how each of these quantities is derived and clarify which are directly observed and which are model-dependent.
+
+\subsection{Analysis boundaries}
+\label{sec:SoI}
+
+We estimate the radius of the SMBH SoI of each of our sample galaxies ($R_\mathrm{SoI}$) and exclude radii $R<R_\mathrm{SoI}$ from our analysis. This is a conservative analysis choice rather than a requirement of the Toomre formalism: the rotational term entering $Q$ may be generated by an external gravitational potential, and the disc need not dominate the total enclosed mass. However, inside the SMBH SoI the rotation curve becomes increasingly Keplerian and varies rapidly with radius, making the inferred epicyclic frequency and local stability particularly sensitive to the adopted SMBH dynamical model, finite spatial resolution, and unresolved velocity gradients. Restricting the analysis to $R>R_\mathrm{SoI}$ therefore avoids a regime in which these modelling and resolution systematics are largest. The $R_\mathrm{SoI}$ measurements are taken from the same sources that contain the MGE models, as listed in Table~\ref{tab:FundamentalParams}, except for NGC~3607 and NGC~4435. For those two galaxies, we estimate $R_\mathrm{SoI}$ in the traditional manner using
+\begin{equation}
+     R_\mathrm{SoI}\equiv\frac{G{M_\mathrm{BH}}}{\sigma_\mathrm{e}^{2}}\,\,\,,
+	\label{eq:quadratic}
+\end{equation}
+ where $G$ is the gravitational constant, $M_\mathrm{BH}$ the SMBH mass, and $\sigma_\mathrm{e}$ the effective stellar velocity dispersion. For NGC~3607, we adopt $M_\mathrm{BH}=1.3^{+0.5}_{-0.5}\times10^8$~$\rm{M_{\odot}}$ \citep{Scott2013} and $\sigma_\mathrm{e}=229^{+11}_{-11}$~$\rm{km~s^{-1}}$ \citep{Kang2013}, while for NGC~4435 we adopt $M_\mathrm{BH}=7.5\times10^{6}$~$\rm{M_{\odot}}$ \citep{Coccato2006} and $\sigma_\mathrm{e}=156^{+11}_{-11}$~$\rm{km~s^{-1}}$ \citep{Simien1997}.
+
+In several galaxies $R_\mathrm{SoI}$ is smaller than the synthesised beam (e.g.\ NGC~4435 and NGC~3607). As a robustness test we therefore repeated the full analysis with the inner boundary set to $\max(R_\mathrm{SoI},B)$, where $B$ is the beam FWHM. The median $Q_\mathrm{g}$ changes by at most $2$ per cent in every galaxy, so none of our results depends on the innermost resolution element.
+
+\smallskip\noindent\textit{Outer disc boundary.}
+\label{sec:Rdisc}
+
+The outer boundary adopted for the quantitative analysis is the CO disc radius, $R_\mathrm{disc}$ (Table~\ref{tab:AvgQ}). We measure $R_\mathrm{disc}$ from the azimuthal filling-factor profile of the CO emission, i.e.\ the fraction of spaxels in each one-beam-wide annulus with detected CO. We define the disc edge as the outermost annulus in which the filling factor exceeds the midpoint between its median value within the disc and its background value beyond $1.5R_\mathrm{disc}$. This operational definition reduces sensitivity to isolated features, including noise, which would otherwise influence an estimate based on the most distant detected pixel (Section~\ref{sec:ObsDataReduc}). It identifies the radial extent of the main molecular disc for the purposes of the analysis, rather than the maximum radius at which any CO emission is detected.
+
+For NGC~3607, the adopted disc radius is $1268.4$~pc (Table~\ref{tab:AvgQ}). CO emission is detected towards $2$~kpc, beyond the filling-factor-defined boundary. The quantitative disc statistics are restricted to $R_\mathrm{SoI}<R\leq R_\mathrm{disc}$; more extended measurements are displayed for context.
+
+
+\subsection{Toomre stability parameters}
+\label{sec:Toomre}
+
+\citet{Safronov1960} first showed that a thin, rotating, gaseous disc can become unstable against local axisymmetric perturbations due to the effects of self-gravity, thermal pressure and rotation. \citet{Toomre1964} formalised these ideas for stellar and gaseous discs. For the molecular gas, treated as a fluid, the Toomre parameter is
+\begin{equation}
+     Q_\mathrm{g}\equiv\frac{\sigma_\mathrm{g}\kappa}{\pi G\Sigma_\mathrm{g}}\,\,\,,
+	\label{eq:ToomreQ}
+\end{equation}
+where $\sigma_\mathrm{g}$ is the gas velocity dispersion (we use the effective velocity width as a proxy; see below), $\Sigma_\mathrm{g}$ the gas mass surface density, and $\kappa$ the epicyclic frequency. For a collisionless stellar disc the corresponding parameter is
+\begin{equation}
+     Q_\ast\equiv\frac{\sigma_\ast\kappa}{3.36\,G\Sigma_\ast}\,\,\,.
+	\label{eq:ToomreQstar}
+\end{equation}
+In turn
+\begin{equation}
+    \label{eq:kappa}
+    \kappa^2(R)=R\frac{d\Omega^2(R)}{dR}+4\Omega^2(R)
+\end{equation}
+\citep{Binney2008}, where $\Omega(R)\equiv\frac{V_\mathrm{circ}(R)}{R}$ is the angular frequency curve, $V_\mathrm{circ}(R)$ the circular velocity curve of the total (stellar plus SMBH) potential, derived from the MGE model and associated mass-to-light ratio, and $R$ the galactocentric radius. The derivation of $V_\mathrm{circ}(R)$ and thus $\kappa(R)$ is detailed more fully in Section~\ref{subsubsec:stars}. The epicyclic frequency $\kappa$ quantifies the stabilising effect of differential rotation. It depends on the depth and gradient of the circular velocity curve, and galaxies with centrally concentrated mass distributions and steep inner circular velocity curves are expected to exhibit enhanced dynamical support against self-gravity.
+
+\paragraph{Why the two-fluid parameter fails in bulge-dominated systems}
+\label{sec:isothermal}
+
+In spiral galaxies, the stabilities of the stellar and gaseous discs are commonly combined into a two-component parameter $Q_\mathrm{T}$, for example using the Wang-Silk approximation \citep{WangSilk1994},
+\begin{equation}
+     \frac{1}{Q_\mathrm{T}}\equiv\frac{1}{Q_\mathrm{g}}+\frac{1}{Q_\ast}\,\,\,.
+	\label{eq:ToomreQTotal}
+\end{equation}
+This combination assumes that both components are thin, rotationally supported discs that coexist in the same plane and respond jointly to the same axisymmetric perturbation. In ETGs, the stellar mass within the molecular disc is dominated by a pressure-supported spheroid, and this assumption fails.
+
+The failure can be made explicit. For a singular isothermal sphere of one-dimensional velocity dispersion $\sigma$, the projected surface density is $\Sigma(R)=\sigma^2/(2GR)$, the circular velocity is $V_\mathrm{circ}=\sqrt{2}\,\sigma$ at all radii, and hence $\kappa=\sqrt{2}\,V_\mathrm{circ}/R=2\sigma/R$. Inserting these into equation~(\ref{eq:ToomreQstar}) gives
+\begin{equation}
+    Q_\ast=\frac{\sigma\,(2\sigma/R)}{3.36\,G\,\sigma^2/(2GR)}=\frac{4}{3.36}\approx1.19
+    \label{eq:isothermal}
+\end{equation}
+at every radius, independently of the mass or size of the system. The quantity $Q_\ast$ evaluated for a hot spheroid therefore measures its virial balance rather than the susceptibility of any disc to fragmentation. Our own measurements confirm this: evaluating equation~(\ref{eq:ToomreQstar}) with the full face-on stellar column density and the intrinsic stellar dispersion (Section~\ref{subsubsec:stars}) yields median $Q_\ast=0.99$--$1.11$ in all seven galaxies, within $7$--$17$ per cent of the isothermal value, with a spread of only $2$--$7$ per cent within each disc (Table~\ref{tab:AvgQ}). Combining this near-constant value with $Q_\mathrm{g}$ through equation~(\ref{eq:ToomreQTotal}) necessarily yields $Q_\mathrm{T}\lesssim1.1$ regardless of the state of the gas, and indeed the resulting `naive' $Q_\mathrm{T}$ lies between $0.66$ and $1.08$ in every galaxy (Table~\ref{tab:AvgQ}). These values cannot reliably diagnose the stability of the molecular gas because the stellar term imposes a near-unity ceiling.
+
+The stellar spheroid is not dynamically equivalent to a cold stellar disc. The inferred gas scale height is only a few parsecs under the hydrostatic-equilibrium approximation (Section~\ref{sec:midplane}), while the spheroid extends over hundreds of parsecs vertically. Its stars, with velocity dispersions of $\sim200$~km~s$^{-1}$, cross the gas layer on timescales of order $10^4$--$10^5$~yr. Their coherent response to perturbations confined to the molecular layer is therefore expected to be weak, although not necessarily zero. The critical wavelength in the pressureless thin-disc limit is $\lambda_\mathrm{crit}=4\pi^2G\Sigma_\mathrm{g}/\kappa^2$; it is not the fastest-growing wavelength of a gas disc with finite velocity dispersion. For $Q_\mathrm{g}>1$ there is no growing local axisymmetric mode in the idealised thin-disc model. To first approximation, we treat the spheroid as an external potential that contributes to $\kappa$ and vertical confinement of the gas. This treatment captures the rotational contribution to the morphological-quenching framework \citep{Martig2009}.
+
+We therefore adopt $Q_\mathrm{g}$ (equation~\ref{eq:ToomreQ}), with $\kappa$ derived from the full stellar and SMBH potential, as our primary stability diagnostic. We define $Q_\mathrm{g}<1$ as indicating that self-gravity within the rotating gas disc overcomes the stabilising effects of pressure and differential rotation, so that the gas is susceptible to fragmentation and collapse, and $Q_\mathrm{g}>1$ as indicating that the gas disc is gravitationally stable against axisymmetric perturbations. The naive two-fluid $Q_\mathrm{T}$ and $Q_\ast$ are reported only for reference and comparison with previous work.
+
+\paragraph{Stars within the gas layer}
+\label{sec:midplane}
+
+Although the spheroid as a whole does not participate in the
+disc instability, stars located close to the molecular mid-plane can
+in principle contribute to the local self-gravity. We therefore
+construct an approximate two-component bound in which only the
+stellar mass lying within the characteristic vertical extent of the
+molecular gas is included.
+
+As a first-order estimate, we assume local vertical hydrostatic
+equilibrium, an approximately isothermal molecular velocity
+dispersion, and a stellar-dominated restoring force close to the
+mid-plane. Under these assumptions, the characteristic gas scale
+height is
+
+\begin{equation}
+h_{\rm g} \simeq
+\frac{\sigma_{\rm g}}
+{\sqrt{4\pi G\rho_{\ast,0}}},
+\label{eq:hgas_approx}
+\end{equation}
+
+where $\rho_{\ast,0}$ is the equatorial-plane stellar density obtained
+from the deprojected stellar MGE. This expression should be regarded
+as an approximate characteristic scale height rather than a direct
+measurement of the molecular vertical structure. In particular, it
+does not solve hydrostatic equilibrium in the full three-dimensional
+stellar and black-hole potential, include molecular-gas self-gravity,
+or account for possible anisotropy of the molecular velocity
+dispersion.
+
+For the present calculation we approximate the stellar surface
+density lying within $\pm h_{\rm g}$ as
+
+\begin{equation}
+\Sigma_{\ast,\mathrm{eff}} = 2h_{\rm g}\rho_{\ast,0},
+\end{equation}
+
+and define
+
+\begin{equation}
+\label{eq:Qmid}
+Q_{\ast,\mathrm{mid}}
+\equiv
+Q_{\ast}
+\frac{\Sigma_{\ast}}
+{\Sigma_{\ast,\mathrm{eff}}},
+\qquad
+\frac{1}{Q_{\rm T,mid}}
+\equiv
+\frac{1}{Q_{\rm g}}
++
+\frac{1}{Q_{\ast,\mathrm{mid}}}.
+\end{equation}
+
+The resulting $Q_{\rm T,mid}$ is therefore intended only as a
+sensitivity bound on the possible contribution of stars close to the
+gas layer, rather than as a self-consistent finite-thickness stability
+calculation. A complete treatment would require solving the vertical
+structure of the molecular gas in the galaxy-specific
+three-dimensional gravitational potential and incorporating the
+resulting vertical density distribution into the stability analysis.
+We therefore do not use the inferred $h_{\rm g}$ values to modify our
+fiducial $Q_{\rm g}$ measurements. Finite-thickness effects are
+discussed further in Section~\ref{subsec:Qlimitations}.
+
+
+\paragraph{Interpretation of the threshold}
+
+The absolute values of $Q_\mathrm{g}$ and $Q_\mathrm{T,mid}$ depend on the idealisations of the thin-disc analysis. Finite thickness generally reduces the effective self-gravity of a perturbation and can therefore increase the corresponding stability parameter \citep{Romeo1992}, while the precise threshold depends on the vertical structure and velocity anisotropy of the gas. We therefore do not interpret our measured values as exact absolute stability thresholds. Our conclusions rely primarily on the fraction of each disc that lies above unity, on the behaviour of the constituent terms within a consistently applied framework, and on the comparison with star-forming galaxies.
+
+
+\subsection{Molecular gas measurements}
+\label{subsec:beambybeam}
+
+The spaxel-by-spaxel approach to measure properties of molecular gas has been discussed in \citet{Leroy2016} and \citet{Sun2018, Sun2020}, with a brief overview in \citet{Williams2023}. This approach is an alternative to identifying individual clouds in the data, which usually involves somewhat arbitrary choices as to what constitutes a cloud (see e.g.\ the cloud identification algorithms of \citealt{Rosolowsky2008}, \citealt{Stutzki2014}, and \citealt{Berry2015}). The spaxel-by-spaxel approach characterises all the gas within a galaxy and is straightforward to apply to large samples of galaxies. Fortunately, this identification approach has been shown to yield similar results for properties such as velocity dispersion and mass surface density \citep{Sun2018, Sun2020, Rosolowsky2021}.
+
+Earlier work has used azimuthally averaged or radially averaged disc stability diagnostics to relate gas surface densities to star-formation thresholds \citep{Kennicutt1989,Kennicutt1998,Leroy2008}. However, $Q$ is fundamentally a local parameter, so a single disc-averaged value can obscure spatial variations. Such global averages therefore do not capture local variations of $Q$ due to changes of the velocity dispersion ($\sigma$), the mass surface density ($\Sigma$), and especially the epicyclic frequency ($\kappa$) which varies rapidly with radius (approximately as $R^{-1}$). By carrying out measurements in a spaxel-by-spaxel manner, the stability of small regions of our sample galaxy discs can be probed.
+
+Strictly speaking, our measurements are not purely spaxel-by-spaxel. The observed gaseous parameters ($\sigma_\mathrm{g}$ and $\Sigma_\mathrm{g}$) are measured on a spaxel-by-spaxel basis, but the modelled parameters $\kappa$, $\sigma_\ast$, $\Sigma_\ast$, and $\rho_{\ast,0}$ are modelled as functions of $R$ and are thus stratified on concentric ellipses on the sky. $Q_\mathrm{g}$ is therefore a hybrid quantity formed of spaxel-by-spaxel gas measurements and a radially stratified dynamical term. This reflects the physical distinction between locally measured gas properties and the axisymmetric gravitational potential, and does not bias the stability analysis under the assumption of axisymmetry.
+
+
+\paragraph{Molecular gas mass surface densities}
+\label{subsubsec:moleculargasmass}
+
+To estimate the molecular gas mass surface density of each spaxel of each galaxy ($\Sigma_\mathrm{g}$), we multiply the integrated intensity of CO in each spaxel $I_\mathrm{CO}$ (in brightness temperature units) by the CO conversion factor $\alpha_\mathrm{CO}$. We adopt the commonly used Milky Way CO-to-molecular-gas conversion factor, including the helium contribution \citep{Bolatto2013},
+\begin{equation}
+    \alpha_\mathrm{CO}=\frac{4.35}{R_{J1}}~\mathrm{M_{\odot}}~\mathrm{pc}^{-2}~(\mathrm{K~km~s}^{-1})^{-1}\,\,\,,
+	\label{eq:conversionfact}
+\end{equation}
+Here $4.35~\mathrm{M_\odot\,pc^{-2}\,(K\,km\,s^{-1})^{-1}}$ is the conventional CO(1--0) conversion factor for approximately Milky Way conditions, including helium \citep{Bolatto2013}, and $R_{J1}$ is the ratio of the integrated intensity of the higher-order ($J$) CO transition to that of the $1$--$0$ transition (in brightness-temperature units). As most of our sample galaxies were observed in the $J=2$ -- $1$ transition, we adopt $R_{21}=0.7$, suitable for a large range of galaxies \citep[see][]{denBrok2021,Leroy2022}. NGC~4429 is the sole sample galaxy observed in the $J=3$ -- $2$ transition, for which we adopt $R_{31}=1.06$, the ratio measured in this galaxy by \citet{Davis2018} and adopted for the same data by \citet{Liu2021}. Uncertainties in $\alpha_\mathrm{CO}$ propagate directly into $\Sigma_\mathrm{g}$ and hence into $Q_\mathrm{g}$. A lower $\alpha_\mathrm{CO}$ would decrease $\Sigma_\mathrm{g}$ and increase the inferred $Q_\mathrm{g}$, whereas a higher $\alpha_\mathrm{CO}$ would increase $\Sigma_\mathrm{g}$ and reduce $Q_\mathrm{g}$. The adopted conversion factor is therefore a systematic uncertainty in the absolute stability scale rather than a one-sided correction.
+
+We note however that the CO conversion factor and line ratios are uncertain in ETGs, which host older, more evolved stellar populations and harder radiation fields. However, given the approximately solar metallicity of the gas in ETGs \citep{Annibali2007}, large variations of these factors are not expected. This uncertainty is discussed further in Section~\ref{subsec:convfactor}. Given the high spatial resolutions of the observations, no beam-filling correction is applied.
+
+Because the Toomre criterion is formulated for a thin disc viewed face-on, we express the molecular gas surface densities in the disc plane (i.e.\ as viewed face on). Our moment-0 maps yield surface densities per unit projected area on the sky $\Sigma_\mathrm{g,obs}$. Assuming a uniform infinite parallel slab geometry, the corresponding disc-plane (i.e.\ face-on) surface densities are
+\begin{equation}
+  \Sigma_\mathrm{g}=\Sigma_\mathrm{g,obs}\cos i\,\,\,,
+  \label{eq:surfaced}
+\end{equation}
+where $i$ is the inclination of the molecular gas disc derived from the kinematic modelling. This places $\Sigma_\mathrm{g}$ on the same footing as the face-on stellar surface densities (Section~\ref{subsubsec:stars}).
+
+We note that if the molecular gas were distributed in vertically thick structures or approximately spherical cloud complexes, the inclination dependence would be weaker. For a geometrically thin disc inclined by angle $i$ to the line of sight, the projected area is $A_\mathrm{proj}=A_\mathrm{face-on}\cos i$. Consequently, the face-on surface density is obtained by multiplying the sky-plane surface density by $\cos i$, as in the equation above. Inclination-corrected, face-on molecular-gas surface densities are routinely used in resolved extragalactic CO studies \citep{Leroy2008,Sun2018,Leroy2021b,Williams2023}; our use of this correction is also consistent with the thin-disc assumptions of the Toomre calculation. Because $Q_\mathrm{g}\propto1/\cos i$, omitting this correction would lower every $Q_\mathrm{g}$ by the factor $\cos i$; the median $Q_\mathrm{g}$ of every galaxy would nevertheless remain above unity.
+
+
+\paragraph{Molecular gas velocity dispersions}
+\label{subsubsec:moleculargasdispersion}
+
+To estimate the velocity dispersion of the molecular gas in each spaxel of each galaxy ($\sigma_\mathrm{g}$), as \citet{Heyer2001} we use the luminosity-weighted effective line-of-sight velocity width as a proxy:
+\begin{equation}
+  \sigma_\mathrm{EW}\equiv\frac{I_\mathrm{CO}}{\sqrt{2\pi}\,{T_\mathrm{peak}}}\,\,\,,
+  \label{eq:effwidtheq}
+\end{equation}
+where $T_\mathrm{peak}$ is the peak intensity at each spaxel (i.e.\ the peak intensity as a function of velocity along each line of sight). This effective velocity width is different from the optical definition of a line `equivalent width' and from the usual definition of the velocity dispersion. We choose this quantity because it is less sensitive to noise than the usual velocity dispersion (the second moment of the line-of-sight velocity distribution), and because it is less affected by potential multiple peaks along the line of sight. A more detailed description of this effective velocity width is provided in \citet{Williams2023} and \citet{Williams2024}.
+
+We note that $\sigma_\mathrm{EW}$ is a line-of-sight measurement, while $\sigma$ in the definition of $Q$ should be the in-plane velocity dispersion. The latter cannot be measured directly, so by using $\sigma_\mathrm{EW}$ we are implicitly assuming a molecular gas isotropic velocity dispersion. This is likely acceptable as our molecular gas discs appear dynamically relaxed and turbulence is likely the dominant, approximately isotropic source of random motions.
+
+A finite synthesised beam also introduces artificial line broadening in regions with strong velocity gradients, so $\sigma_\mathrm{EW}$ is biased high wherever the rotation curve is unresolved \citep[e.g.][]{Davis2018,Varidel2020}. We estimate this contribution spaxel by spaxel from the gradient of the moment-1 map, $\nabla v_\mathrm{los}$, as
+\begin{equation}
+  \sigma_\mathrm{bs}\approx\frac{|\nabla v_\mathrm{los}|\,B}{2\sqrt{2\ln2}}\,\,\,,
+  \label{eq:smear}
+\end{equation}
+the dispersion of line-of-sight velocities produced by a linear velocity gradient across a Gaussian beam of FWHM $B$ (i.e.\ of standard deviation $B/2\sqrt{2\ln2}\approx B/2.355$). Beam smearing broadens the line without changing $I_\mathrm{CO}$, lowering $T_\mathrm{peak}$ and raising $\sigma_\mathrm{EW}$; by equation~(\ref{eq:Qg_tpeak}) below it therefore biases $Q_\mathrm{g}$ upward. We find that the estimated $\sigma_\mathrm{bs}$ is substantial: galaxy medians range from $4.5$ to $23$~km~s$^{-1}$ (Table~\ref{tab:robust}), and $\sigma_\mathrm{bs}>\sigma_\mathrm{EW}/2$ in $60$--$99$ per cent of spaxels. In every galaxy except NGC~4435 the median $\sigma_\mathrm{bs}$ equals or exceeds the median $\sigma_\mathrm{EW}$. This is not possible under the linear-gradient model, in which the observed line width cannot be smaller than $\sigma_\mathrm{bs}$, and shows that equation~(\ref{eq:smear}) overestimates the broadening that is actually imprinted on $\sigma_\mathrm{EW}$. Plausible reasons are that the strict masks clip the wings of broadened lines, that clumpy CO emission does not fill the beam uniformly, that noise in the moment-1 map inflates its numerical gradient, and that the steep sky-plane velocity gradients of highly inclined discs (which scale approximately as $1/\cos i$) are not linear across the beam. A quadrature correction, $\sigma_\mathrm{g}^2=\sigma_\mathrm{EW}^2-\sigma_\mathrm{bs}^2$, is therefore not reliable here. We therefore assess the effect of beam smearing in two ways. First, we define a smearing-robust subsample of spaxels with $\sigma_\mathrm{bs}<0.5\,\sigma_\mathrm{EW}$, in which, even taking $\sigma_\mathrm{bs}$ at face value, the intrinsic dispersion is at least $87$ per cent of $\sigma_\mathrm{EW}$. Because $\sigma_\mathrm{bs}$ is likely overestimated, this cut is conservative: it removes many spaxels whose line widths are not dominated by smearing, and retains preferentially the outer parts of each disc. Second, we forward model the observations, as described below.
+
+\paragraph{Forward model of beam smearing}
+\label{subsubsec:forward}
+
+For each galaxy we construct a model data cube on the observed pixel grid and velocity axis. The observed CO distribution (moment~0) is placed in a thin disc rotating on the mass-model circular velocity curve $V_\mathrm{circ}(R)$ (the same curve that yields $\kappa$), projected with the observed geometry, convolved with the synthesised beam, and binned into the cube channels. Because the observed $\sigma_\mathrm{EW}$ is measured from strict-masked cubes, which clip the faint wings of each line, and because $T_\mathrm{peak}$ is the maximum over noisy channels, the model must reproduce both effects to be compared with the data. Each model cube is therefore scaled so that its masked flux equals the observed masked flux, given beam-correlated Gaussian noise at the measured RMS of the unmasked cube, and masked with the PHANGS-ALMA strict-mask recipe (a core of signal-to-noise ratio $\geq4$ in two consecutive channels, grown into connected regions of signal-to-noise ratio $\geq2$; \citealt{Leroy2021a}). We repeat this for a grid of intrinsic velocity dispersions $\sigma_\mathrm{int}$ and three noise realisations, and measure $\sigma_\mathrm{EW}$ of each model spaxel exactly as for the data.
+
+Individual spaxels are too noisy to invert, because where $\sigma_\mathrm{int}$ is below the combined smearing and channel width, noise scatters many spaxels below the model floor. We therefore solve for $\sigma_\mathrm{int}$ in one-beam-wide annuli, by matching the median observed $\sigma_\mathrm{EW}$ to the median model $\sigma_\mathrm{EW}$ (pooled over noise realisations), and correct each spaxel by the ratio of the intrinsic to the instrumental width at that dispersion:
+\begin{equation}
+    Q_\mathrm{g,fm}=Q_\mathrm{g}\,\frac{\sigma_\mathrm{int}}{\sigma_\mathrm{EW,model}(\sigma_\mathrm{int})}\,\,\,.
+    \label{eq:Qfm}
+\end{equation}
+Annuli whose median observed $\sigma_\mathrm{EW}$ lies at or below the model floor are unresolved and are assigned $\sigma_\mathrm{int}=0.5$~km~s$^{-1}$, so that $Q_\mathrm{g,fm}$ is a lower bound there. On synthetic discs with the beams, channel widths, noise levels, and masking of our data, this procedure recovers input dispersions of $1.5$, $3$, $6$, and $10$~km~s$^{-1}$ to within $10$ per cent, including dispersions below the smearing floor.
+
+The forward model is only meaningful where it reproduces the data, which we test in three ways: the amplitude of a fit of the model velocity field to the observed moment-1 map (unity if the gas rotates on $V_\mathrm{circ}$), the offset of the best-fitting kinematic major axis from that of the adopted geometry, and the median number of masked channels per spaxel in the data and the model. For NGC~3607 and NGC~4435, the publicly available 3D strict masks have $10$~km~s$^{-1}$ channels, five times coarser than the cubes analysed here, and are broader than the masks used to create the moment maps. For these two galaxies we therefore apply the same strict-mask recipe to the observed cubes, and compare the model with $\sigma_\mathrm{EW}$ measured through that mask, so that data and model are masked identically.
+
+
+\subsection{Stellar mass surface density, circular velocity curve, and stellar velocity dispersion}
+\label{subsubsec:stars}
+
+Each galaxy in our sample has an existing MGE model of its stellar surface brightness (as observed on the sky), corrected (i.e.\ `deconvolved') for the effect of the point spread function of the image used, derived as part of the molecular gas dynamical modelling work listed in Table~\ref{tab:FundamentalParams}. Adopting the stellar mass-to-light ratio yielded by the same modelling, we convert this MGE model into a stellar mass surface density distribution.
+
+Assuming axisymmetry and an inclination (also obtained from the molecular gas dynamical modelling), a MGE stellar mass surface density model can be uniquely deprojected into a three-dimensional stellar mass volume density distribution \citep{Emsellem1994,Cappellari2002}, which can in turn be projected to any viewing angle. We evaluate the face-on stellar mass surface density $\Sigma_\ast(R)$ ($i=0^\circ$), which enters $Q_\ast$, and the stellar mass volume density in the equatorial plane $\rho_{\ast,0}(R)$, which enters $h_\mathrm{g}$ and $Q_{\ast,\mathrm{mid}}$ (Section~\ref{sec:midplane}). Fig.~\ref{fig:StellarSurfaceDensityNGC0524} shows the resulting face-on stellar mass surface density map of NGC~0524, restricted to the region covered by the CO observations.
+
+\begin{figure}
+	\centering
+    \includegraphics[width=\columnwidth]{Stellar Surface Density in CO region in NGC 0524 (strict mask).pdf}
+   \caption{Face-on ($i=0^\circ$) stellar mass surface density map of NGC~0524 derived from the adopted MGE model and stellar mass-to-light ratio. The region shown corresponds to the area covered by the CO observations.
+   }
+    \label{fig:StellarSurfaceDensityNGC0524}
+
+\end{figure}
+
+Given the MGE model, stellar mass-to-light ratio, SMBH mass, and inclination available from the work listed in Table~\ref{tab:FundamentalParams}, a circular velocity curve $V_\mathrm{circ}(R)$ of the total potential is calculated for each sample galaxy using the \texttt{mge\_vcirc} procedure of the Jeans Anisotropic Modelling (JAM) package \citep{Cappellari2008}, which in turn yields the radial profile of the epicyclic frequency $\kappa(R)$ via equation~(\ref{eq:kappa}). The circular velocity curve is evaluated over a radial grid spanning the adopted analysis interval from $R_\mathrm{SoI}$ to $R_\mathrm{disc}$ in every galaxy, so that every spaxel included in the quantitative disc statistics has a defined $\kappa$.
+
+The stellar velocity dispersion entering $Q_\ast$ is the intrinsic radial dispersion in the equatorial plane, $\sigma_\ast=\sigma_R(R,z=0)$. We compute it by solving the axisymmetric Jeans equations for the deprojected MGE with \texttt{jam\_axi\_intr} \citep{Cappellari2020}, assuming a spherically aligned, isotropic velocity ellipsoid. With a spherically aligned ellipsoid, the spherical radial direction coincides with the cylindrical radial direction at $z=0$, so the model returns $\sigma_R$ in the plane directly. This intrinsic quantity is the one required by the Toomre analysis; projected second moments along the line of sight include contributions from rotation and from stars far from the plane, and differ from $\sigma_R$ by up to $\approx35$ per cent in either direction in our sample. We stress that $\sigma_\ast$ enters only $Q_\ast$ and $Q_{\ast,\mathrm{mid}}$: $Q_\mathrm{g}$ is independent of the stellar kinematic model.
+
+The model quantities $\kappa(R)$, $\sigma_\ast(R)$, $\Sigma_\ast(R)$, and $\rho_{\ast,0}(R)$ are derived as continuous functions of galactocentric radius and mapped onto the spaxel grid of each galaxy by interpolation in $R$ (in pc).
+
+
+\subsection{Spatial variability and statistical tests}
+\label{sec:logvar}
+
+Substituting equations~(\ref{eq:conversionfact}), (\ref{eq:surfaced}), and (\ref{eq:effwidtheq}) into equation~(\ref{eq:ToomreQ}), the integrated intensity cancels exactly:
+\begin{equation}
+    Q_\mathrm{g}=\frac{\kappa}{\sqrt{2\pi}\,\pi G\,\alpha_\mathrm{CO}\,T_\mathrm{peak}\cos i}\,\,\,.
+    \label{eq:Qg_tpeak}
+\end{equation}
+At fixed $\alpha_\mathrm{CO}$ and $i$, the spaxel-to-spaxel variation of $Q_\mathrm{g}$ is therefore set by $\kappa$ and the CO peak brightness temperature alone; $\sigma_\mathrm{g}$ and $\Sigma_\mathrm{g}$ both scale linearly with $I_\mathrm{CO}$ and are not independent contributors. The variance of $\ln Q_\mathrm{g}$ decomposes exactly as
+\begin{equation}
+    \mathrm{Var}(\ln Q_\mathrm{g})=\mathrm{Var}(\ln\kappa)+\mathrm{Var}(\ln T_\mathrm{peak})-2\,\mathrm{Cov}(\ln\kappa,\ln T_\mathrm{peak})\,\,\,,
+    \label{eq:vardecomp}
+\end{equation}
+and Table~\ref{tab:logvar} lists each term as a fraction of $\mathrm{Var}(\ln Q_\mathrm{g})$, beyond $R_\mathrm{SoI}$. The three fractions sum to unity. Where $\kappa$ and $T_\mathrm{peak}$ are strongly correlated, the individual terms exceed $100$ per cent and are cancelled by a large covariance term; we regard the decomposition as uninformative when the covariance term exceeds $50$ per cent in magnitude, which is the case for NGC~0524 and NGC~4435.
+
+To test how $Q_\mathrm{g}$ relates to each observable across a given disc, we compute for each galaxy the spaxel-by-spaxel Kendall-tau rank correlation coefficient between $Q_\mathrm{g}$ and each of $\kappa$, $\sigma_\mathrm{EW}$, and $\Sigma_\mathrm{g}$, restricted to radii $R_\mathrm{SoI}<R\leq R_\mathrm{disc}$ (Table~\ref{tab:qt-kappa}).
+
+Because the spaxels oversample the synthesised beam ($\approx10$--$17$ spaxels per beam area), neighbouring spaxels are correlated and treating them as independent would greatly overstate statistical significance. We estimate the number of independent beam areas as
+\begin{equation*}
+ N_\mathrm{eff} \simeq \frac{N_\mathrm{spax}\,s^2}{\Omega_\mathrm{beam}}
+ = \frac{N_\mathrm{spax}\,s^2}{\left[\pi/(4\ln2)\right]B^2}
+ \simeq \frac{N_\mathrm{spax}\,s^2}{1.133\,B^2},
+\end{equation*}
+where $N_\mathrm{spax}$ is the number of analysed spaxels, $s$ is their linear size on the sky, $B$ is the full width at half-maximum (FWHM) of the circular Gaussian synthesised beam in the same units, and $\Omega_\mathrm{beam}=\pi B^2/(4\ln2)$ is the Gaussian beam area \citep{Condon1997}. This geometric estimate corrects for oversampling but does not capture all correlations introduced by masking, gradients, or coherent galaxy structure. Accordingly, the $N_\mathrm{eff}$-based $p$-values reported below are approximate rather than exact significance levels.
+
+\begin{table}
+\centering
+\caption{Decomposition of the spatial variance of $\ln Q_\mathrm{g}$ (equation~\ref{eq:vardecomp}).}
+\label{tab:logvar}
+\begin{tabular}{lrrrrr}
+\hline
+Galaxy & $N_\mathrm{spax}$ & $\mathrm{Var}(\ln Q_\mathrm{g})$ & $\kappa$ (\%) & $T_\mathrm{peak}$ (\%) & Cov. (\%) \\
+(1) & (2) & (3) & (4) & (5) & (6) \\
+\hline
+NGC~0383 & $10146$ & $0.187$ & $63.1$ & $47.0$ & $-10.1$ \\
+NGC~0524$^\dagger$ &  $7126$ & $0.202$ & $82.9$ & $130.9$ & $-113.8$ \\
+NGC~1574 &  $1475$ & $0.362$ & $41.9$ & $60.5$ & $-2.4$ \\
+NGC~3607 &  $4710$ & $0.274$ & $74.9$ & $51.2$ & $-26.2$ \\
+NGC~4429 &  $8647$ & $0.188$ & $68.9$ & $55.0$ & $-23.9$ \\
+NGC~4435$^\dagger$ &   $439$ & $0.268$ & $32.0$ & $169.7$ & $-101.6$ \\
+NGC~4697 &   $258$ & $0.662$ & $38.8$ & $39.2$ & $+22.0$ \\
+\hline
+\end{tabular}
+\newline
+  Notes: (1) Galaxy. (2) Number of spaxels with $R_\mathrm{SoI}<R\leq R_\mathrm{disc}$. (3) Variance of $\ln Q_\mathrm{g}$. (4) -- (6): $\mathrm{Var}(\ln\kappa)$, $\mathrm{Var}(\ln T_\mathrm{peak})$, and $-2\,\mathrm{Cov}(\ln\kappa,\ln T_\mathrm{peak})$, each as a percentage of $\mathrm{Var}(\ln Q_\mathrm{g})$; the three sum to $100$ per cent. $^\dagger$\,Covariance term exceeds $50$ per cent in magnitude; the individual shares are not interpretable (Section~\ref{sec:logvar}).
+\end{table}
+
+\begin{table*}
+\centering
+\caption{Spaxel-by-spaxel Kendall-tau correlations between $Q_\mathrm{g}$ and the epicyclic frequency $\kappa$, the effective velocity width $\sigma_\mathrm{EW}$, and the molecular gas surface density $\Sigma_\mathrm{g}$.}
+\label{tab:qt-kappa}
+\begin{tabular}{lrrrrrrr}
+\hline
+Galaxy & $N_\mathrm{eff}$ & $\tau(Q_\mathrm{g},\kappa)$ & $p_\mathrm{eff}$ & $\tau(Q_\mathrm{g},\sigma_\mathrm{EW})$ & $p_\mathrm{eff}$ & $\tau(Q_\mathrm{g},\Sigma_\mathrm{g})$ & $p_\mathrm{eff}$ \\
+(1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+\hline
+NGC~0383 & $599$ & $+0.321$ & $4\times10^{-32}$ & $+0.041$ & $0.13$ & $-0.224$ & $2\times10^{-16}$ \\
+NGC~0524 & $639$ & $+0.180$ & $9\times10^{-12}$ & $+0.042$ & $0.11$ & $-0.255$ & $4\times10^{-22}$ \\
+NGC~1574 & $115$ & $+0.338$ & $6\times10^{-8}$ & $-0.350$ & $2\times10^{-8}$ & $-0.505$ & $5\times10^{-16}$ \\
+NGC~3607 & $388$ & $+0.505$ & $3\times10^{-50}$ & $+0.096$ & $0.005$ & $-0.106$ & $0.002$ \\
+NGC~4429 & $817$ & $+0.302$ & $3\times10^{-38}$ & $+0.119$ & $3\times10^{-7}$ & $-0.152$ & $6\times10^{-11}$ \\
+NGC~4435 & $33$ & $-0.415$ & $4\times10^{-4}$ & $-0.360$ & $0.002$ & $-0.568$ & $1\times10^{-6}$ \\
+NGC~4697 & $21$ & $+0.464$ & $0.001$ & $-0.029$ & $0.84$ & $-0.294$ & $0.04$ \\
+\hline
+\end{tabular}
+\newline
+  Notes: (1) Galaxy. (2) Effective number of independent resolution elements. (3), (5), (7) Kendall-tau coefficients, computed spaxel by spaxel for $R_\mathrm{SoI}<R\leq R_\mathrm{disc}$. (4), (6), (8) Approximate two-sided $p$-values obtained by scaling the nominal Kendall test statistic by $\sqrt{N_\mathrm{eff}/N_\mathrm{spax}}$ (Section~\ref{sec:logvar}).
+\end{table*}
+
+\subsection{Uncertainties}
+\label{sec:uncertainties}
+
+When possible (i.e.\ when uncertainties on the constituent quantities are available), uncertainties on the reported quantities are calculated using standard error propagation rules. Otherwise, as for quantities derived from modelled parameters such as $V_\mathrm{circ}$, $\kappa$, and $\sigma_\ast$, because an MGE model does not incorporate nor produce associated output uncertainties, we use Monte-Carlo methods on the other constituent parameters (mass-to-light ratio, inclination, and SMBH mass) to calculate uncertainties. To achieve this, we repeat each measurement $1000$ times by perturbing each parameter by its associated uncertainty (assuming a Gaussian distribution), and measure the median and $16^\mathrm{th}$ -- $84^\mathrm{th}$ percentile range of the results. These uncertainties are then propagated using standard error propagation rules when calculating $Q_\mathrm{g}$ and the stellar terms.
+
+We distinguish between different types of uncertainties throughout this work. Monte Carlo perturbations are used to estimate uncertainties on model-dependent quantities (e.g.\ $\kappa$ and $\sigma_\ast$), while the uncertainties of galaxy medians are estimated by 1000 bootstrap resamples of the accepted spaxels, with the standard deviation of the resampled medians multiplied by $\sqrt{N/N_\mathrm{eff}}$ to approximate the effect of beam-scale correlations. In contrast, the percentile ranges shown in radial profiles and listed as spreads in the tables represent the spread of the measured distributions rather than measurement uncertainties. The effective-beam correction is approximate and does not propagate coherent systematic errors in the mass models or gas conversion factors into the galaxy median uncertainties.
+
+
+\section{Results}
+\label{sec:Results}
+
+\subsection{Stability of the molecular gas discs}
+
+In Table~\ref{tab:AvgQ} we list the median $Q_\mathrm{g}$ of each of our sample galaxies, together with the mid-plane bound $Q_\mathrm{T,mid}$ and the naive two-fluid quantities $Q_\ast$ and $Q_\mathrm{T}$ for reference, calculated over all spaxels at $R_\mathrm{SoI}<R\leq R_\mathrm{disc}$. The spread of each distribution is defined from its $16^\mathrm{th}$ and $84^\mathrm{th}$ percentiles and reported as $(P_{84}-P_{16})/2$.
+
+\begin{table*}
+    \centering
+    \caption{Stability parameters of the sample galaxies, for $R_\mathrm{SoI}<R\leq R_\mathrm{disc}$.}
+    \label{tab:AvgQ}
+    \begin{tabular}{lrrcrcccrc}
+    \hline
+    Galaxy & $R_\mathrm{disc}$ & $N_\mathrm{eff}$ & Median $Q_\mathrm{g}$ & $f(Q_\mathrm{g}<1)$ & Median $Q_\mathrm{T,mid}$ & Median $h_\mathrm{g}$ & $\Sigma_{\ast,\mathrm{eff}}/\Sigma_\ast$ & Median $Q_\ast$ & Median $Q_\mathrm{T}$ \\
+     & (pc) & & & (\%) & & (pc) & (\%) & (naive) & (naive) \\
+     (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+    \hline
+    NGC~0383 & $1061.1$ & $599$ & $\phantom{1}1.72\pm0.03$, $0.67$ & $1.9$ & $\phantom{1}1.69$, $\phantom{1}0.65$ & $\phantom{1}7.6$ & $0.9$ & $1.07$ & $0.66$ \\
+    NGC~0524 & $\phantom{1}903.6$ & $639$ & $16.4\phantom{1}\pm0.4$,\phantom{1} $7.3\phantom{1}$ & $0.0$ & $13.8$,\phantom{1} $\phantom{1}5.5\phantom{1}$ & $\phantom{1}4.3$ & $0.9$ & $1.11$ & $1.03$ \\
+    NGC~1574 & $\phantom{1}187.1$ & $115$ & $12.7\phantom{1}\pm1.2$,\phantom{1} $9.0\phantom{1}$ & $0.0$ & $11.5$,\phantom{1} $\phantom{1}8.1\phantom{1}$ & $\phantom{1}1.2$ & $0.8$ & $1.01$ & $0.93$ \\
+    NGC~3607 & $1268.4$ & $388$ & $\phantom{1}6.16\pm0.15$, $3.1\phantom{1}$ & $0.0$ & $\phantom{1}5.65$, $\phantom{1}2.5\phantom{1}$ & $\phantom{1}4.8$ & $1.0$ & $1.09$ & $0.91$ \\
+    NGC~4429 & $\phantom{1}467.9$ & $817$ & $12.4\phantom{1}\pm0.2$,\phantom{1} $4.5\phantom{1}$ & $0.0$ & $10.4$,\phantom{1} $\phantom{1}3.2\phantom{1}$ & $\phantom{1}3.4$ & $1.6$ & $1.03$ & $0.94$ \\
+    NGC~4435 & $\phantom{1}332.2$ & $\phantom{1}33$ & $14.5\phantom{1}\pm1.4$,\phantom{1} $8.2\phantom{1}$ & $0.0$ & $\phantom{1}6.30$, $\phantom{1}5.6\phantom{1}$ & $15.1$ & $6.7$ & $0.99$ & $0.92$ \\
+    NGC~4697 & $\phantom{1}326.2$ & $\phantom{1}21$ & $49.7\phantom{1}\pm8.0$,\phantom{1} $71.6\phantom{1}$ & $0.0$ & $15.8$,\phantom{1} $15.5\phantom{1}$ & $\phantom{1}5.4$ & $3.8$ & $1.11$ & $1.08$ \\
+    \hline
+    \end{tabular}
+  \newline
+  Notes: (1) Galaxy. (2) Radius of the CO disc, measured from the azimuthal CO filling-factor profile (Section~\ref{sec:Rdisc}). (3) Effective number of independent resolution elements. (4) Median $Q_\mathrm{g}$ with its bootstrap uncertainty and percentile spread $(P_{84}-P_{16})/2$. (5) Percentage of spaxels with $Q_\mathrm{g}<1$. (6) Median $Q_\mathrm{T,mid}$ (equation~\ref{eq:Qmid}) and percentile spread. (7) Median gas scale height (equation~\ref{eq:hgas_approx}). (8) Median fraction of the face-on stellar column lying within $\pm h_\mathrm{g}$ of the mid-plane. (9) -- (10) Median naive $Q_\ast$ (full stellar column; equation~\ref{eq:ToomreQstar}) and two-fluid $Q_\mathrm{T}$ (equation~\ref{eq:ToomreQTotal}), for reference only; see Section~\ref{sec:isothermal}. The NGC~4697 gas-based stability estimates are upper limits; NGC~1574 is noise-sensitive.
+  \end{table*}
+
+Between the SMBH spheres of influence and the adopted CO disc boundaries, the fiducial maps yield $Q_\mathrm{g}>1$ almost everywhere. Median $Q_\mathrm{g}$ ranges from $1.72$ (NGC~0383) to $49.7$ (NGC~4697), and $Q_\mathrm{g}>1$ in more than $98$ per cent of spaxels in every galaxy; only NGC~0383 has any sub-unity spaxels ($1.9$ per cent). In particular, no galaxy shows sub-unity values immediately outside $R_\mathrm{SoI}$, where the naive two-fluid analysis (Section~\ref{sec:isothermal}) would suggest marginal stability. The NGC~4697 values are upper limits and the NGC~1574 measurements are sensitive to noise; neither constitutes a secure measurement of intrinsic stability.
+
+Counting the stars within the gas layer changes this picture little. The gas layers are thin, with median scale heights of $1.2$--$15$~pc, and contain only $0.8$--$6.7$ per cent of the face-on stellar column. $Q_\mathrm{T,mid}$ therefore lies within $16$ per cent of $Q_\mathrm{g}$ in five galaxies. In NGC~4435 and NGC~4697, which have the largest gas velocity dispersions and hence the thickest gas layers, $Q_\mathrm{T,mid}$ is lower than $Q_\mathrm{g}$ by factors of $2.3$ and $3.1$, respectively, giving nominal medians of $6.3$ and $15.8$, respectively; the latter inherits the upper-limit character of the NGC~4697 gas measurements. In contrast, the naive two-fluid $Q_\mathrm{T}$ lies between $0.66$ and $1.08$ in every galaxy, with $Q_\ast=0.99$--$1.11$ throughout, as expected for a pressure-supported spheroid (Section~\ref{sec:isothermal}).
+
+For illustrative purposes, Fig.~\ref{fig:qradially} shows the galactocentric radial profile and 2D distribution of $Q_\mathrm{g}$ of the galaxy NGC~0524. Similar behaviours are observed for the other sample galaxies, as shown in Figs~\ref{fig:qradially0383}--\ref{fig:qradially4697}. Fig.~\ref{fig:q_vs_r_0524} compares the radial profiles of $Q_\mathrm{g}$, $Q_\mathrm{T,mid}$, and the naive $Q_\mathrm{T}$ for NGC~0524, illustrating both the proximity of $Q_\mathrm{T,mid}$ to $Q_\mathrm{g}$ and the flat, near-unity naive $Q_\mathrm{T}$ set by the stellar spheroid; the equivalent profiles of the other galaxies are shown in Fig.~\ref{fig:q_vs_r_all}.
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_plot_0524.pdf}}
+    \caption{Measurements of $Q_\mathrm{g}$ for the galaxy NGC~0524. \textbf{Left:} Spaxel-by-spaxel measurements of $Q_\mathrm{g}$ as a function of the galactocentric distance $R$, for radii larger than $R_\mathrm{SoI}$. The median $1\sigma$ uncertainty of a single measurement is shown as an error bar. The green shaded area contains the $16^\mathrm{th}$ to $84^\mathrm{th}$ percentiles of the $Q_\mathrm{g}$ distribution at each radius. The green line shows a sliding running median of $Q_\mathrm{g}$ (window of one synthesised beam width, stepped spaxel-by-spaxel), while the red circles show the median $Q_\mathrm{g}$ in independent, non-overlapping bins of the same width. The two statistics need not coincide exactly, particularly for galaxies with few independent resolution elements (see $N_\mathrm{eff}$ in Table~\ref{tab:AvgQ}), since one is a smoothed continuous curve and the other is a set of discrete, hard-edged bin estimates. \textbf{Right:} Map of $Q_\mathrm{g}$. A scale bar is shown in the bottom-left corner. $Q_\mathrm{g}$ is significantly larger than $1$ throughout the molecular gas disc.}
+    \label{fig:qradially}
+
+\end{figure*}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\columnwidth]{toomre_clean_NGC0524_Q_vs_R.pdf}
+    \caption{Radial profiles of $Q_\mathrm{g}$ (solid line, with the $16^\mathrm{th}$ -- $84^\mathrm{th}$ percentile range shaded), $Q_\mathrm{T,mid}$ (dashed line), and the naive two-fluid $Q_\mathrm{T}$ (dark grey dash-dotted line) for NGC~0524, in bins of one beam width. The vertical dashed line marks $R_\mathrm{SoI}$ and the light grey dotted line $Q=1$. Counting only the stars within the gas layer barely changes the stability of the gas, whereas combining $Q_\mathrm{g}$ with the full stellar column yields a flat $Q_\mathrm{T}\lesssim1$ set by the virial balance of the spheroid (Section~\ref{sec:isothermal}).}
+    \label{fig:q_vs_r_0524}
+
+\end{figure}
+
+\subsection{Robustness to beam smearing}
+\label{subsec:robust}
+
+Table~\ref{tab:robust} lists the beam-smearing statistics of each galaxy, the stability of the smearing-robust subsample ($\sigma_\mathrm{bs}<0.5\,\sigma_\mathrm{EW}$), and the results of the forward model (Sections~\ref{subsubsec:moleculargasdispersion} and \ref{subsubsec:forward}).
+
+The forward model reproduces the observed kinematics and masking in five galaxies (NGC~0383, NGC~0524, NGC~3607, NGC~4429, and NGC~4435): the fitted velocity-field amplitudes are $0.89$--$1.20$, the best-fitting kinematic major axes lie within $2^\circ$ of the adopted ones, and the model and observed numbers of masked channels per spaxel agree to within $12$ per cent. In these galaxies, the beam smearing implied by the model ($3.2$--$12.7$~km~s$^{-1}$) is $1.4$--$1.9$ times smaller than estimated from equation~(\ref{eq:smear}), and the inferred intrinsic dispersions are comparable to or larger than the observed $\sigma_\mathrm{EW}$: the broadening of the lines by smearing is largely offset by the clipping of their wings by the strict masks. The corrected medians are $Q_\mathrm{g,fm}=1.85$ (NGC~0383), $15.3$ (NGC~0524), $12.6$ (NGC~4429), and $11.9$ (NGC~4435), within $18$ per cent of the uncorrected values, with $Q_\mathrm{g,fm}<1$ in at most $4.4$ per cent of spaxels with finite corrected values. NGC~3607 is the least certain case: one third of its spaxels lie in annuli where the observed width is at the model floor, mostly in the sparsely filled outer disc, so its corrected median ($\geq2.8$) is a lower bound and its sub-unity fraction ($\leq27.9$ per cent among finite corrected values) a conditional upper bound; missing corrected values remain unclassified. For NGC~1574 and NGC~4697, the model does not reproduce the data. No thin-disc velocity field matches their moment-1 maps (residuals of $50$--$70$~km~s$^{-1}$ at any orientation), and the model masks markedly fewer channels than the data, consistent with the noise features of NGC~1574 (Section~\ref{sec:ObsDataReduc}) and with the high inclination and few independent resolution elements of NGC~4697. No forward-model correction is therefore quoted for these two galaxies.
+
+The smearing-robust subsample provides a complementary, model-independent test. It contains $8$--$14$ per cent of the spaxels in five galaxies and $34$ per cent in NGC~4435, and only two spaxels in NGC~4697, the most inclined galaxy, so no robust estimate is possible there. In every galaxy with a robust subsample, its median $Q_\mathrm{g}$ is $25$--$37$ per cent lower than that of the full sample, ranging from $1.29$ (NGC~0383) to $10.7$ (NGC~0524), and $Q_\mathrm{g}<1$ in none of the robust spaxels except $9.9$ per cent of those in NGC~0383. Given the small corrections implied by the forward model, these lower values mostly reflect the larger radii of the robust spaxels, where $Q_\mathrm{g}$ is generally lower, rather than the removal of smearing.
+
+The two tests support elevated stability in the galaxies for which reliable estimates can be obtained, rather than stability produced solely by beam smearing. Every galaxy with a usable correction remains above unity, NGC~0383 is marginally stable (robust median $1.29$, forward-modelled median $1.85$), and the $Q_\mathrm{g}$ of NGC~4697 can only be treated as an upper limit.
+
+\begin{table*}
+\centering
+\caption{Beam smearing: analytic estimate, smearing-robust subsample, and forward model.}
+\label{tab:robust}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrr}
+\hline
+ & & \multicolumn{2}{c}{Median $\sigma_\mathrm{bs}$} & \multicolumn{3}{c}{Smearing-robust subsample} & \multicolumn{3}{c}{Forward model} \\
+Galaxy & $\sigma_\mathrm{EW}$ & Eq.~(\ref{eq:smear}) & Model & $N_\mathrm{robust}$ & $Q_\mathrm{g}$ & $f(Q_\mathrm{g}<1)$ & $\sigma_\mathrm{int}$ & $Q_\mathrm{g,fm}$ & $f(Q_\mathrm{g,fm}<1)$ \\
+ & (km~s$^{-1}$) & (km~s$^{-1}$) & (km~s$^{-1}$) & (\% of spaxels) & & (\%) & (km~s$^{-1}$) & & (\%) \\
+(1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) & (10) \\
+\hline
+NGC~0383 & $6.12$ & $7.33$ & $4.10$ & $967$ ($10$) & $1.29$ & $9.9$ & $8.2$ & $1.85$ & $4.4$ \\
+NGC~0524 & $4.46$ & $4.47$ & $3.20$ & $975$ ($14$) & $10.7$ & $0.0$ & $4.8$ & $15.3$ & $0.0$ \\
+NGC~1574 & $4.28$ & $10.4$ & $\dagger$ & $128$ ($9$) & $8.88$ & $0.0$ & $\dagger$ & $\dagger$ & $\dagger$ \\
+NGC~3607$^\ddagger$ & $3.15$ & $7.21$ & $3.82$ & $357$ ($8$) & $3.90$ & $0.0$ & $2.6$ & $\geq2.78$ & $\leq27.9$ \\
+NGC~4429 & $4.52$ & $4.74$ & $3.35$ & $875$ ($10$) & $9.14$ & $0.0$ & $5.4$ & $12.6$ & $0.5$ \\
+NGC~4435$^\ddagger$ & $20.9$ & $17.3$ & $12.7$ & $148$ ($34$) & $9.54$ & $0.0$ & $26.8$ & $11.9$ & $0.0$ \\
+NGC~4697 & $9.39$ & $23.3$ & $\dagger$ & $2$ ($1$) & $\ast$ & $\ast$ & $\dagger$ & $\dagger$ & $\dagger$ \\
+\hline
+\end{tabular}
+\newline
+Notes: (1) Galaxy. (2) Median effective velocity width. (3) Median beam-smearing broadening estimated from the moment-1 gradient (equation~\ref{eq:smear}). (4) Median beam-smearing broadening of the forward model, i.e.\ the model width at zero intrinsic dispersion with the channel width removed in quadrature. (5) Number (and percentage) of spaxels in the smearing-robust subsample, $\sigma_\mathrm{bs}<0.5\,\sigma_\mathrm{EW}$. (6) -- (7) Median $Q_\mathrm{g}$ of the robust subsample and percentage of its spaxels with $Q_\mathrm{g}<1$. (8) Median intrinsic velocity dispersion from the forward model (Section~\ref{subsubsec:forward}). (9) -- (10) Median forward-modelled $Q_\mathrm{g,fm}$ (equation~\ref{eq:Qfm}) and percentage of spaxels with finite corrected values for which $Q_\mathrm{g,fm}<1$. Finite corrections cover $81.2$, $86.8$, $87.8$, $77.1$ and $99.8$ per cent of the fiducial spaxels in NGC~0383, 0524, 3607, 4429 and 4435, respectively. $^\ast$\,Only two spaxels; no robust estimate. $^\dagger$\,The forward model does not reproduce the observed kinematics and masking (Section~\ref{subsec:robust}). $^\ddagger$\,Forward model compared with $\sigma_\mathrm{EW}$ measured through a recipe strict mask ($4.23$ and $23.2$~km~s$^{-1}$, respectively; Section~\ref{subsubsec:forward}); for NGC~3607, one third of the spaxels lie in unresolved annuli, so columns (9) and (10) are bounds conditional on the finite corrected sample.
+\end{table*}
+
+\subsection{Physical origin of the elevated stability}
+
+For NGC~0524, Fig.~\ref{fig:qcorrelations} illustrates how $Q_\mathrm{g}$ varies with the effective CO velocity width $\sigma_\mathrm{EW}$, the molecular gas surface density $\Sigma_\mathrm{g}$, and the epicyclic frequency $\kappa$. The broad scatter with $\sigma_\mathrm{EW}$ and $\Sigma_\mathrm{g}$ is expected, since $I_\mathrm{CO}$ cancels between these two terms (equation~\ref{eq:Qg_tpeak}), so neither alone determines $Q_\mathrm{g}$ at the spaxel level. Table~\ref{tab:qt-kappa} quantifies these trends for all seven galaxies. $Q_\mathrm{g}$ is significantly and positively correlated with $\kappa$ in six galaxies ($\tau=+0.18$ to $+0.51$, $p_\mathrm{eff}\leq0.001$) and significantly anticorrelated with $\Sigma_\mathrm{g}$ in all seven, while its relation with $\sigma_\mathrm{EW}$ is weak and of inconsistent sign. NGC~4435 is the exception to the positive $Q_\mathrm{g}$--$\kappa$ trend ($\tau=-0.42$), which we discuss in Section~\ref{subsec:qcomparison}.
+
+The variance decomposition of Table~\ref{tab:logvar} shows the same pattern. In the five galaxies where the decomposition is informative, $\kappa$ accounts for $39$--$75$ per cent of $\mathrm{Var}(\ln Q_\mathrm{g})$ and $T_\mathrm{peak}$ for $39$--$61$ per cent, with a modest covariance term. The radial decline of $\kappa$ and the brightness structure of the CO therefore contribute comparably to the spatial variation of $Q_\mathrm{g}$ within the discs.
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_correlation_plot_full_ngc0524.pdf}}
+    \caption{
+    Spaxel-by-spaxel measurements of $Q_\mathrm{g}$ as a function of the effective CO velocity width (\emph{left}), the molecular gas mass surface density (\emph{centre}), and the epicyclic frequency (\emph{right}) in the galaxy NGC~0524, for $R_\mathrm{SoI}<R\leq R_\mathrm{disc}$. The common colour bar indicates deprojected galactocentric radius. The Kendall-tau statistic (with $1\sigma$ uncertainties estimated via bootstrap resampling of the spaxels) is listed in each panel. Because neighbouring spaxels are correlated, significance should be assessed from the $N_\mathrm{eff}$-based $p$-values of Table~\ref{tab:qt-kappa}.
+    }
+    \label{fig:qcorrelations}
+
+ \end{figure*}
+
+As shown in Fig.~\ref{fig:phangs_kappa} for all sample galaxies, the epicyclic frequency declines with radius but remains high throughout the molecular discs. To test directly whether these $\kappa$ are unusually large, we compare them with those of star-forming galaxies at matched radius. We compute $\kappa(R)$ from the tabulated CO rotation curves of $70$ PHANGS galaxies \citep{Lang2020}, sampled in $150$~pc bins, using the same expression (equation~\ref{eq:kappa}). For each ETG we build a radial $\kappa$ profile from the median of its spaxels in $25$~pc annuli, and we evaluate both the ETG and the PHANGS profiles on a nominal 25-point logarithmic radial grid within $\max(R_\mathrm{SoI},150~\mathrm{pc})\leq R\leq R_\mathrm{disc}$. Each curve is evaluated only at grid points within its positive finite profile range, requiring at least half of the nominal grid points; interpolation is logarithmic and we do not extrapolate (Fig.~\ref{fig:phangs_kappa} and Table~\ref{tab:phangs}). In every ETG, $\kappa$ exceeds the PHANGS median over the same radial window by a factor of $3.1$--$5.6$, and exceeds the value of $95$--$100$ per cent of individual PHANGS galaxies. Capping each percentile at $N/(N+1)$, the largest attainable rank among $N$ comparison galaxies, gives a descriptive mean percentile of $0.981$. Because the comparison galaxies are shared and the radial windows overlap, we do not treat the seven ranks as independent draws or combine them into a formal significance test.
+
+Two caveats apply to this comparison. First, the PHANGS values are derived from azimuthally averaged gas rotation velocities, whereas the ETG values are derived from circular velocities of mass models; asymmetric drift in cold molecular gas is small, but non-circular streaming in barred PHANGS galaxies can affect their inner rotation curves. We differentiate the tabulated curves directly, which is noisier than using parametrised fits to them as done by \citet{Sun2023}. Second, the PHANGS rotation curves are measured at $150$~pc resolution, so their inner $\kappa$ are reduced by beam smearing, whereas the ETG $\kappa$ are not. We test the second caveat directly with the forward model of Section~\ref{subsubsec:forward}: we observe each model ETG disc with a $150$~pc beam, fit its moment-1 map in $150$~pc rings, and derive $\kappa$ from the resulting rotation curve exactly as for PHANGS. The resolution-matched ETG $\kappa$ are at most $10$ per cent lower than the native values (Table~\ref{tab:phangs}), because the comparison windows start at $150$~pc, whereas smearing mainly affects the innermost ring. They remain $3.0$--$5.3$ times the PHANGS median and above $95$--$100$ per cent of individual PHANGS galaxies (descriptive mean capped percentile $0.976$). The resolution test does not erase the observed factor of several. The comparison still uses different estimators of the rotation curve, and the samples are not matched in stellar mass or central mass concentration. It therefore establishes an enhancement in $\kappa$ for the selected ETGs, not an isolated causal effect of morphology. Excluding both NGC~1574 and NGC~4697 from the galaxy-level ratios in Table~\ref{tab:phangs} leaves a range of $3.13$--$5.27$ (median $4.83$) at native resolution and $3.01$--$5.28$ (median $4.71$) at $150$~pc resolution. Thus the enhancement is not driven by either of these systems. These are descriptive sensitivity checks on the tabulated ratios, not new rotation-curve fits.
+
+We further test the sensitivity to radial sampling using identical grid points for the native ETG profile, the resolution-matched ETG profile and every included PHANGS curve, requiring complete coverage of this reduced grid. The resulting ratios are $3.07$--$5.61$ at native resolution and $2.92$--$5.00$ at $150$~pc resolution. Requiring $R\geq300$~pc (excluding NGC~1574, whose disc is smaller) gives $2.91$--$5.26$ and $3.12$--$5.21$, respectively. As a separate comparison, a common $150$--$450$~pc interval with complete grid coverage and disc radii of at least $450$~pc gives a ratio of galaxy-level medians of $4.24$ for four ETGs and $65$ PHANGS galaxies; restricting the interval to $300$--$450$~pc gives $4.52$ for the same four ETGs and $68$ PHANGS galaxies. These comparisons are descriptive, and do not control for the differing selection functions or mass distributions. The $150$--$500$~pc reference band in Fig.~\ref{fig:phangs_kappa} illustrates the original comparison window rather than the adopted complete-coverage window. The factor-of-several enhancement persists under all of these radial selections.
+\begin{figure*}
+    \centering
+    \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{phangs_kappa_profiles.pdf}
+    \caption[Epicyclic frequency profiles of the ETGs and PHANGS galaxies]{Epicyclic frequency as a function of galactocentric radius for our seven ETGs (coloured lines, medians of the spaxels in radial bins with $16^\mathrm{th}$ -- $84^\mathrm{th}$ percentile ranges shaded) and for $70$ PHANGS star-forming galaxies, derived from the rotation curves of \citet{Lang2020} (grey dashed line: median; grey band: $16^\mathrm{th}$ -- $84^\mathrm{th}$ percentile range across galaxies). The light grey vertical band marks the reference radial interval $150$--$500$~pc; the quantitative comparison windows for individual galaxies are listed in Table~\ref{tab:phangs}. The ETG profiles generally lie above the PHANGS median where the samples overlap. The PHANGS profiles begin at $R=150$ pc, corresponding to the spatial sampling of the adopted PHANGS rotation curves; we do not extrapolate them to smaller radii.}
+    \label{fig:phangs_kappa}
+
+\end{figure*}
+
+\begin{table*}
+\centering
+\caption{Epicyclic frequencies of the ETGs compared with PHANGS star-forming galaxies at matched radius, at native resolution and with the ETG discs observed at the $150$~pc resolution of the PHANGS rotation curves.}
+\label{tab:phangs}
+\begin{tabular}{lcrrrrrrr}
+\hline
+ & & & & \multicolumn{2}{c}{Native} & \multicolumn{3}{c}{$150$~pc resolution} \\
+Galaxy & Window & $\kappa_\mathrm{PHANGS}$ & $\kappa_\mathrm{ETG}$ & Ratio & $f_\mathrm{below}$ & $\kappa_\mathrm{ETG,150}$ & Ratio & $f_\mathrm{below}$ \\
+ & (pc) & (km~s$^{-1}$~pc$^{-1}$) & (km~s$^{-1}$~pc$^{-1}$) & & (\%) & (km~s$^{-1}$~pc$^{-1}$) & & (\%) \\
+(1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) & (9) \\
+\hline
+NGC~0383 & $150$--$1061$ & $0.301$ & $1.45$ & $4.83$ & $100$ & $1.42$ & $4.71$ & $100$ \\
+NGC~0524 & $150$--$904$ & $0.329$ & $1.74$ & $5.27$ & $100$ & $1.74$ & $5.28$ & $100$ \\
+NGC~1574 & $150$--$187$ & $0.533$ & $2.99$ & $5.61$ & $100$ & $2.69$ & $5.04$ & $100$ \\
+NGC~3607 & $150$--$1268$ & $0.277$ & $1.35$ & $4.86$ & $100$ & $1.32$ & $4.76$ & $100$ \\
+NGC~4429 & $150$--$468$ & $0.443$ & $1.47$ & $3.32$ & $98$ & $1.46$ & $3.30$ & $98$ \\
+NGC~4435 & $150$--$332$ & $0.468$ & $1.46$ & $3.13$ & $95$ & $1.41$ & $3.01$ & $95$ \\
+NGC~4697 & $150$--$326$ & $0.471$ & $1.63$ & $3.45$ & $98$ & $1.50$ & $3.17$ & $95$ \\
+\hline
+\end{tabular}
+\newline
+Notes: (1) Galaxy. (2) Radial window, $\max(R_\mathrm{SoI},150~\mathrm{pc})<R\leq R_\mathrm{disc}$. (3) Median over PHANGS galaxies of the median $\kappa$ of each over a logarithmic radial grid spanning the window, from the rotation curves of \citet{Lang2020}. (4) Median of the ETG $\kappa$ profile (spaxel medians in $25$~pc annuli) over the available points of the nominal grid, as described in the text. (5) Ratio of (4) to (3). (6) Percentage of PHANGS galaxies with lower $\kappa$ than the ETG over the window ($65$--$68$ galaxies cover each window). (7) As (4), but from the rotation curve of the forward-modelled ETG disc observed with a $150$~pc beam and fitted in $150$~pc rings (Sections~\ref{subsubsec:forward} and \ref{subsec:robust}). (8) -- (9) As (5) -- (6), for column (7).
+\end{table*}
+
+Because $Q_\mathrm{g}\propto\sigma_\mathrm{g}\kappa/\Sigma_\mathrm{g}$, attributing the elevated stability to $\kappa$ also requires that the gas terms are not unusual in the direction that would raise $Q_\mathrm{g}$. The median effective velocity widths of our ETGs ($3.2$--$9.4$~km~s$^{-1}$, with NGC~4435 at $20.9$~km~s$^{-1}$) lie within the range typical of molecular gas at cloud scales in nearby star-forming discs \citep{Sun2018,Sun2020,Sun2022}, and the forward model indicates that the intrinsic dispersions are comparable (Section~\ref{subsec:robust}), while their median molecular gas surface densities ($26$--$251$~M$_\odot$~pc$^{-2}$) are not systematically low, which would raise $Q_\mathrm{g}$; if anything, higher surface densities lower it. A quantitative comparison of the gas terms is complicated by differences in spatial resolution and in the adopted $\alpha_\mathrm{CO}$ (PHANGS adopts a metallicity-dependent $\alpha_\mathrm{CO}$ with $R_{21}=0.65$; \citealt{Sun2023}), so we rest the attribution primarily on the matched-radius comparison of $\kappa$, which is independent of $\alpha_\mathrm{CO}$. The enhanced dynamical term therefore provides a direct contribution to the inferred stability at fixed gas properties; a fully matched comparison of the gas terms would be needed to quantify its relative contribution to the difference between populations.
+\subsection{Galaxy-to-galaxy trends}
+
+We also investigate whether correlations exist between the medians of $Q_\mathrm{g}$ and of the gaseous and dynamical parameters of each galaxy (Fig.~\ref{fig:threepanelplot}). With only seven galaxies, none is statistically significant: the Spearman rank coefficients are $\rho=+0.36$ ($p=0.43$) with $\mathrm{med}(\sigma_\mathrm{EW})$, $\rho=-0.43$ ($p=0.34$) with $\mathrm{med}(\Sigma_\mathrm{g})$, and $\rho=+0.61$ ($p=0.15$) with $\mathrm{med}(\kappa)$. The signs of the latter two are stable under leave-one-out resampling, but the sample is too small to establish them. The galaxy-level medians of $\kappa$ are not expected to track $\mathrm{med}(Q_\mathrm{g})$ closely, because they are evaluated over different radial ranges in each galaxy; the matched-radius comparison with PHANGS (Table~\ref{tab:phangs}) is the more appropriate test of the role of $\kappa$.
+
+\begin{figure*}{\centering\includegraphics[width=\textwidth]{toomre_clean_fig7.pdf}}
+    \caption{Median $Q_\mathrm{g}$ as a function of the median $\sigma_\mathrm{EW}$ (left), median $\Sigma_\mathrm{g}$ (centre), and median $\kappa$ (right) of each of our sample galaxies (galaxy-specific symbols). The error bars show the uncertainties of the medians, estimated via spaxel bootstrap resampling with an effective-beam-count correction. Red lines show linear regression fits to the data points, and the Pearson correlation coefficient (with its Monte Carlo uncertainty) is listed in each panel. None of the correlations is statistically significant with $N=7$ (Spearman $p=0.43$, $0.34$, and $0.15$, respectively).}
+    \label{fig:threepanelplot}
+
+\end{figure*}
+
+We note that NGC~4697 is viewed at a relatively high but well-constrained inclination ($i = 76.1 \pm 0.45$~deg; \citealt{Davis2017}), which raises the concern that the de-projection of the observed molecular gas mass surface density (equation~\ref{eq:surfaced}) could be poorly constrained. We tested this directly: propagating the $1\sigma$ inclination uncertainty through the de-projection changes $\Sigma_\mathrm{g}$, and hence $Q_\mathrm{g}$, by only $\sim3$ per cent at the median. We therefore retain NGC~4697 in our sample; its fitted inclination is precise enough that de-projection uncertainty is a minor contributor to its error budget, which is instead dominated by beam smearing, for which no reliable correction is possible in this galaxy (Section~\ref{subsec:robust}).
+
+To evaluate the star-formation efficiency (SFE $\equiv$ SFR$/M_\mathrm{mol}$) of each sample galaxy, we additionally require its molecular gas mass within the adopted disc boundary. We compute this by summing the molecular gas mass of all spaxels with detected CO within $R_\mathrm{disc}$, including the region inside $R_\mathrm{SoI}$,
+\begin{equation}
+    M_\mathrm{mol} = \sum_{R\leq R_\mathrm{disc}} \frac{\Sigma_\mathrm{g}\,s^2}{\cos i}=\sum_{R\leq R_\mathrm{disc}} \Sigma_\mathrm{g,obs}\,s^2\,\,\,,
+\end{equation}
+where the factor $1/\cos i$ accounts for the disc area subtended by each sky spaxel of size $s$.
+
+Strictly, $\Sigma_\mathrm{g}$ (and hence $M_\mathrm{mol}$) traces total molecular gas mass rather than pure H$_2$, since $\alpha_\mathrm{CO}$ is calibrated to include the $\sim36$ per cent contribution from helium and heavier elements alongside H$_2$ itself (see Section~\ref{subsubsec:moleculargasmass}); we retain the notation $M_\mathrm{mol}$ for consistency with standard usage in the literature. $M_\mathrm{mol}$ inherits the same systematics as $\Sigma_\mathrm{g}$ itself (the adopted $\alpha_\mathrm{CO}$ and $R_{J1}$ line ratio), and represents the molecular gas mass within the adopted CO disc boundary rather than a galaxy-integrated value. Any detected CO beyond $R_\mathrm{disc}$ is excluded from this aperture-defined mass. Because the SFRs in Table~\ref{tab:FundamentalParams} are galaxy-integrated whereas $M_\mathrm{mol}$ is measured within the CO disc, the resulting SFE values are not perfectly aperture matched and should be treated as indicative. The resulting masses and efficiencies are listed in Table~\ref{tab:sfe}.
+
+Median $Q_\mathrm{g}$ shows no statistically significant correlation with integrated SFR ($\rho=-0.72$, $p=0.07$; leave-one-out range $-0.89$ to $-0.55$) or with SFE ($\rho=+0.61$, $p=0.15$; Kendall $\tau=+0.52$, $p=0.14$; Pearson $r=+0.07$, $p=0.88$). Both rank trends must be interpreted with care. Galaxies with little molecular gas have both a small $M_\mathrm{mol}$, raising the SFE, and a low $\Sigma_\mathrm{g}$, raising $Q_\mathrm{g}$, so a positive rank correlation between SFE and $Q_\mathrm{g}$ is partly built in by their shared dependence on the gas content. Furthermore, $Q_\mathrm{g}$ is a local, instantaneous measure of dynamical stability, whereas the SFR reflects the global, time-averaged star-formation activity of the galaxy, and our sample does not span the $Q_\mathrm{g}=1$ threshold, so it cannot test whether $Q_\mathrm{g}$ acts as one.
+
+\begin{table}
+\centering
+\caption{Total molecular gas masses and star-formation efficiencies of the sample galaxies.}
+\label{tab:sfe}
+\begin{tabular}{lrr}
+\hline
+Galaxy & $M_\mathrm{mol}$ ($\mathrm{M}_\odot$) & $\log_{10}(\mathrm{SFE}/\mathrm{yr}^{-1})$ \\
+(1) & (2) & (3) \\
+\hline
+NGC~0383 & $8.74\times10^{8}$ & $-8.94$ \\
+NGC~0524 & $8.71\times10^{7}$ & $-8.50$ \\
+NGC~1574 & $9.00\times10^{6}$ & $-7.05$ \\
+NGC~3607 & $2.17\times10^{8}$ & $-8.88$ \\
+NGC~4429 & $2.36\times10^{7}$ & $-8.21$ \\
+NGC~4435 & $9.21\times10^{7}$ & $-8.80$ \\
+NGC~4697 & $4.80\times10^{6}$ & $-7.76$ \\
+\hline
+\end{tabular}
+\newline
+  Notes: (1) Galaxy. (2) Total molecular gas mass within $R_\mathrm{disc}$ (Table~\ref{tab:AvgQ}). (3) Star-formation efficiency, SFE $\equiv \mathrm{SFR}/M_\mathrm{mol}$, using the SFR of Table~\ref{tab:FundamentalParams}.
+\end{table}
+
+In summary, the fiducial maps predominantly occupy the Toomre-stable regime. The mid-plane sensitivity test and the beam-smearing tests support elevated stability where the measurements are reliable, with NGC~0383 closest to marginal stability. NGC~1574 is noise-sensitive, and the NGC~4697 estimate is an upper limit. The matched-radius comparison establishes that the epicyclic frequencies of the selected ETGs are several times higher than those of the PHANGS comparison galaxies.
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+The fiducial measurements predominantly occupy the Toomre-stable regime, with NGC~0383 closest to marginal stability. The interpretation of NGC~1574 and NGC~4697 is limited by noise and beam smearing, respectively. In this section, we assess the limitations of the Toomre framework, discuss the implications of our treatment of the stellar component, place our findings in the broader context of the dynamical regulation of star formation, and examine the physical origin of the high stability.
+
+
+\subsection{Limitations of the Toomre framework}
+\label{subsec:Qlimitations}
+
+The Toomre analysis applies to local, linear, axisymmetric perturbations in an idealised thin disc. It therefore does not capture non-axisymmetric instabilities such as bars or spiral modes, cloud--cloud interactions, magnetic fields, feedback-driven turbulence, or the full three-dimensional structure of the gas. Consequently, $Q_\mathrm{g}>1$ does not imply the complete absence of star formation; it indicates that large-scale axisymmetric gravitational fragmentation is disfavoured within the adopted framework. In particular, stellar bars can drive non-circular gas motions and redistribute molecular gas, effects that are not represented explicitly by our axisymmetric mass models. The CO maps and axisymmetric models alone are insufficient to establish the presence or absence of stellar bars. The new optical data provide a qualitative test of the morphological context, but the existence of a bar does not establish its dynamical influence on the gas or its causal contribution to $Q_\mathrm{g}$.
+
+Finite vertical thickness modifies the self-gravitating response of
+the gas to perturbations. The magnitude of this correction depends on
+the perturbation wavelength and on the vertical density and velocity
+structure of the molecular layer
+\citep{Romeo1992,Romeo2011}. The latter is not directly
+resolved for the galaxies considered here. Moreover, because these
+systems are bulge-dominated ETGs, their molecular discs are embedded
+in centrally concentrated three-dimensional stellar potentials, with
+the central black hole potentially contributing to the vertical
+restoring force at small radii. A self-consistent finite-thickness
+calculation would therefore require the molecular vertical density
+distribution to be determined in the galaxy-specific stellar and
+black-hole potential, rather than adopting a generic disc scale-height
+correction.
+
+The characteristic scale heights introduced in Section~\ref{sec:midplane} are
+therefore used only to construct a sensitivity bound on the
+contribution of stars close to the molecular mid-plane. They are not
+used to correct the fiducial $Q_{\rm g}$ measurements. We consequently
+retain the standard two-dimensional, razor-thin gaseous Toomre
+formulation for our primary analysis and interpret the absolute values
+of $Q_{\rm g}$ within that framework. A self-consistent treatment of
+the molecular vertical structure and its effect on gravitational
+stability is beyond the scope of the present work.
+
+\subsection{Optical morphology and non-axisymmetric structure}
+\label{subsec:optical_morphology}
+Figures~\ref{fig:opt_co_0383}--\ref{fig:opt_q_4697} reveal considerable diversity in the central optical morphologies. NGC~0383 shows curved dust features and a broadly disc-like distribution; NGC~0524 exhibits prominent approximately concentric and spiral-like structure in the enhanced optical image; NGC~3607 has conspicuous curved dust lanes; and NGC~4435 and NGC~4697 display strongly elongated central dust structures. In NGC~4429, the registered optical image shows an inclined, structured nuclear disc with dust lanes and ring-like features. These features are consistent with the previously reported dust disc and the presence of a large-scale stellar bar and inner ring \citep{Davis2018,Liu2021}. NGC~4435 is independently classified as a barred early-type galaxy \citep{Coccato2006}, and NGC~1574 is known to host a nuclear stellar bar \citep{ZhangWISDOM2025}. The optical panels of the latter are subject to the registration limitation described below. For NGC~0524, previous work has highlighted the importance of shear in regulating its molecular clouds \citep{Lu2024}. The enhanced optical structures in these images should not automatically be identified as stellar bars: dust absorption, projected discs, rings and spiral arms can produce elongated or non-axisymmetric features. The central field of view and the incomplete HST detector coverage also preclude a robust classification of the presence or absence of a larger-scale bar in the remaining galaxies.
+
+The juxtaposition of the optical images and the $Q_\mathrm{g}$ maps illustrates that the gas stability is spatially structured even where the optical light distribution is relatively smooth. In NGC~0524, the stability map has a structured, roughly annular enhancement rather than a uniform high-$Q_\mathrm{g}$ disc. NGC~3607 shows strong spatial variation and gaps in valid stability measurements, while NGC~4429 shows centrally enhanced $Q_\mathrm{g}$ relative to much of the surrounding disc. NGC~4435 exhibits two extended regions of lower $Q_\mathrm{g}$ along the projected disc, and NGC~4697 has a more restricted region of valid $Q_\mathrm{g}$ measurements. The grey regions of these maps indicate absent or invalid measurements, not low surface density or low stability by definition. The colour scales differ between galaxies, so similar colours do not imply similar absolute $Q_\mathrm{g}$. Because our epicyclic frequencies are axisymmetric by construction, azimuthal variation of the fiducial $Q_\mathrm{g}$ at fixed adopted radius is due to the CO peak brightness (equation~\ref{eq:Qg_tpeak}), not a direct measurement of the non-axisymmetric gravitational field. No statistical correlation between optical features and $Q_\mathrm{g}$ is inferred from visual coincidence alone.
+
+In NGC~1574 the optical surface-brightness maximum remains offset from the adopted analysis centre by $1.01$~arcsec ($\approx97$~pc) after the provisional Gaia-based WCS translation. Only two suitable reference stars could be fitted; the residual absolute astrometric systematics across the image cannot be determined reliably from these matches. Moreover, a local optical maximum is not necessarily the dynamical nucleus. We therefore do not force the two centres to coincide or interpret their separation as evidence for a physically displaced nucleus or molecular disc. Higher-resolution molecular gas observations identify a position-angle warp and possible mild non-circular motions potentially associated with the known nuclear bar \citep{Ruffa2023,ZhangWISDOM2025}. These departures from the assumed geometry, together with the optical registration uncertainty and the substantial estimated contamination of the CO mask (Section~\ref{sec:ObsDataReduc}), limit detailed interpretation of the apparent asymmetry of its $Q_\mathrm{g}$ map. The optical image is retained as qualitative context, with the original analysis centre and stability measurements unchanged.
+
+Taken together, the presence of bars in at least NGC~1574, NGC~4429 and NGC~4435 motivates caution in interpreting an axisymmetric stability analysis. These structures may induce streaming, redistribute gas or change cloud-scale conditions, but their contributions cannot be isolated with the present maps and axisymmetric potential. Quantifying these effects would require independent measurements of bar geometry and strength, and a non-axisymmetric kinematic or dynamical model. We therefore restrict the conclusions to the measured axisymmetric stability and its relation to the adopted gravitational potential.
+
+
+\subsection{The role of the stellar spheroid}
+\label{subsec:stellar}
+
+The central methodological result of this work is that the conventional two-fluid Toomre parameter cannot be used to assess gas stability in bulge-dominated galaxies. Evaluated with the full stellar column, $Q_\ast$ reduces to the virial ratio of the spheroid, $\approx1.19$ for an isothermal system (equation~\ref{eq:isothermal}), and we recover values of $0.99$--$1.11$ in all seven galaxies, within $7$--$17$ per cent of it; the residual differences reflect departures of the real mass distributions from a singular isothermal sphere, such as the SMBH, the finite flattening, and the radial variation of the density slope. Any two-fluid combination with such a term yields $Q_\mathrm{T}\lesssim1.1$ irrespective of the gas, and a naive analysis would conclude that every ETG disc is marginally unstable. This conclusion would be an artefact. Previous two-fluid analyses of gas in bulge-dominated regions should be revisited with this in mind.
+
+Two quantitative results support treating the spheroid as an external potential instead. First, the gas layers are thin ($h_\mathrm{g}\approx1$--$15$~pc) and contain only $\approx1$--$7$ per cent of the stellar column. Second, crediting all the stars within the gas layer with full participation in the instability (i.e.\ $Q_\mathrm{T,mid}$) changes the median stability by at most $16$ per cent in five galaxies, and yields nominal values of $Q_\mathrm{T,mid}=6.3$ and $15.8$ for NGC~4435 and NGC~4697, respectively, with the latter subject to the upper-limit caveat. Because this bound ignores the rapid vertical motions of stars through the gas layer, which further suppress their response, the true stellar contribution is likely smaller still. These approximate tests motivate $Q_\mathrm{g}$ as our primary diagnostic, with the spheroid acting through $\kappa$; they are not a full calculation of the collisionless stellar response.
+
+This treatment removes the explicit dependence of the primary diagnostic on $\sigma_\ast$. The stellar velocity dispersion enters only the reference quantities and the approximate mid-plane test. The inferred $\kappa$, however, remains dependent on the adopted gravitational potential. For example, at fixed mass-model shape and geometry a uniform rescaling of the entire potential by a factor $f$ gives $V_\mathrm{circ}\propto f^{1/2}$ and $\kappa\propto f^{1/2}$, so that $Q_\mathrm{g}$ scales in the same way at fixed gas observables. For illustration, reducing the normalisation of the entire model potential by $30$ per cent while holding the gas observables and geometry fixed reduces every $Q_\mathrm{g}$ by a factor of $\sqrt{0.7}$. The fiducial median of NGC~0383 becomes $1.44$, and the medians of the other galaxies remain above $5$, subject to the existing caveats on NGC~1574 and NGC~4697. This is a sensitivity calculation, not a confidence interval or a propagation of galaxy-specific uncertainties in the MGE, mass-to-light ratio, inclination or SMBH mass.
+
+
+\subsection{Shear as a complementary dynamical diagnostic}
+\label{subsec:shear}
+
+The Oort constant,
+\begin{equation}
+A(R)\equiv\frac{1}{2}\left(\frac{V_{\rm circ}(R)}{R}-\left.\frac{dV_{\rm circ}(R')}{dR'}\right|_R\right),
+\end{equation}
+provides an alternative description of the shape of the circular-velocity curve. However, $A$ and $\kappa$ are both functions of $R$ alone derived from the same circular-velocity curve, so wherever both are monotonic in the same direction over the sampled radii they induce identical rank orderings of the spaxels, and the Kendall-tau correlations of $Q_\mathrm{g}$ with $A$ and with $\kappa$ are identical. We confirmed this numerically for all seven galaxies. This rank comparison therefore does not distinguish the two diagnostics in our sample. It does not establish that shear and epicyclic frequency are physically interchangeable.
+
+\subsection{Comparison to star-forming galaxies}
+
+In prior WISDOM papers examining star formation in ETGs \citep[e.g.][]{Liu2021, Lu2024}, it was shown that the large-scale kinematics of the molecular gas plays a central role to regulate star formation. These results suggest that dynamical support associated with rapid rotation is important to suppress gravitational collapse in ETGs. The Toomre parameter provides a natural framework to quantify this effect through the epicyclic frequency $\kappa$, which measures the stabilising influence of differential rotation. Our sample galaxies have both elevated $Q_\mathrm{g}$ and low SFRs \citep[see e.g.][]{Williams2025, Lu2025}, as expected in this picture, although within the sample we find no significant relation between the two (Section~\ref{sec:Results}).
+
+The most direct comparison in this work is that of the epicyclic frequencies themselves (Fig.~\ref{fig:phangs_kappa}). At matched radius, the ETG potentials generate $\kappa$ values $3.1$--$5.6$ times the median of star-forming PHANGS galaxies, above those of $95$--$100$ per cent of individual PHANGS systems. Since $Q_\mathrm{g}\propto\kappa$ at fixed gas properties, this factor would translate directly into enhanced stability if the gas terms were held fixed. The observed gas properties do not suggest that extreme gas terms are required (Section~\ref{sec:Results}), but the cross-sample comparison does not control those terms or stellar mass. Previous work has linked the suppressed SFEs of ETGs to shear and to the shape of their rotation curves \citep{Davis2014,Lu2025}, and simulations predict elevated $\kappa$ in bulge-dominated systems \citep{Martig2009,Gensior2020}; the comparison presented here quantifies this directly, at matched radius, against a large sample of star-forming galaxies, and provides quantitative support for the central assumption of morphological quenching.
+
+Previous work targeting nearby ($2$ -- $15$~Mpc) spiral and dwarf galaxies in The H{\small I} Nearby Galaxy Survey (THINGS; \citealt{Walter2008}) shows median two-fluid $Q_\mathrm{T}$ in the range $1.3$ -- $2.5$ \citep{Leroy2008}. In those galaxies the stars form a thin rotating disc, so the two-fluid combination is appropriate and $Q_\mathrm{T}$ is dominated by the gas and stellar discs jointly. The fiducial median $Q_\mathrm{g}$ exceeds this range in six of seven galaxies, but NGC~4697 is an upper limit and NGC~1574 is noise-sensitive. NGC~0383 is comparable to this range. The smearing-robust subsamples span approximately $1.3$--$11$, and the reliable forward-modelled medians span approximately $1.9$--$15$, including the lower bound for NGC~3607. Although our measurements are not directly comparable to those of \citet{Leroy2008}, owing to differences in spatial resolution, tracer coverage, radial sampling, and sample selection, the systematically larger values in our ETGs are consistent with enhanced gravitational stability contributing to their ability to remain gas rich while forming stars inefficiently. The molecular gas velocity dispersions of our ETGs are comparable to those of star-forming discs; unusually large measured line widths are therefore not needed to explain the elevated stability. The comparison does not isolate the contribution of stellar feedback to turbulence. It would be interesting to carry out higher spatial resolution analyses of LTGs (now possible with PHANGS; \citealt{Groves2023}) with the same methods, including the treatment of bulge-dominated central regions described here.
+
+
+\subsection{Global stability and spatial variation}
+\label{subsec:qcomparison}
+
+Our measurements separate two related but distinct questions: what sets the overall high normalisation of $Q_\mathrm{g}$ in these ETGs, and what drives the spatial variation of stability within an individual molecular disc.
+
+The enhanced epicyclic frequencies provide a substantial contribution to the overall normalisation. The ETGs do not exhibit unusually large molecular gas velocity dispersions, and their molecular gas surface densities are not systematically low; several exceed $100$~M$_\odot$~pc$^{-2}$, which would lower $Q_\mathrm{g}$. Their epicyclic frequencies, by contrast, are several times higher at matched radius. The centrally concentrated potentials therefore offer a natural explanation for the high inferred stability, although a matched comparison of both gas and dynamical terms would be needed to quantify the relative contributions.
+
+Within individual discs, equation~(\ref{eq:Qg_tpeak}) shows that the spatial variation of $Q_\mathrm{g}$ reflects the joint variation of $\kappa$ and $T_\mathrm{peak}$. Because $\kappa$ depends on $R$ alone, all structure in the $Q_\mathrm{g}$ maps at fixed radius (Figs~\ref{fig:qradially} and \ref{fig:qradially0383}--\ref{fig:qradially4697}) arises from the local CO peak brightness, while the radial trends reflect both terms. In the five galaxies with an informative variance decomposition, the two contribute comparably (Table~\ref{tab:logvar}). The dynamical environment thus sets a high overall stability normalisation and a radial trend, while the brightness structure of the molecular gas produces the variation around it.
+
+NGC~4435 illustrates the interplay particularly clearly. It is the only galaxy with a significant negative $Q_\mathrm{g}$--$\kappa$ correlation, and its variance decomposition is dominated by a large covariance between $\kappa$ and $T_\mathrm{peak}$ (Table~\ref{tab:logvar}). Its $Q_\mathrm{g}$ increases outwards while $\kappa$ declines, which by equation~(\ref{eq:Qg_tpeak}) requires $T_\mathrm{peak}$ to decline more steeply than $\kappa$, i.e.\ a compact, centrally bright CO distribution. NGC~4435 also has by far the largest effective velocity widths of the sample (median $20.9$~km~s$^{-1}$), and hence the thickest gas layer. With only $\approx33$ independent resolution elements, a more definitive explanation is not possible.
+
+Taken together, these results are consistent with the morphological-quenching framework \citep[e.g.][]{Martig2009, Liu2019, Gensior2020, Gensior2021}. Centrally concentrated mass distributions produce steep inner circular-velocity curves and large epicyclic frequencies, increasing resistance to large-scale axisymmetric fragmentation even where substantial molecular gas is present. Our analysis does not demonstrate that Toomre stability is the sole cause of the low SFRs of ETGs, nor does it exclude star formation driven by non-axisymmetric or cloud-scale processes. Indeed, in idealised simulations of gas-rich ETGs, \citet{Porter2026} find a similarly high gas Toomre parameter ($Q_\mathrm{gas}\approx10$) in both star-forming and strongly suppressed systems, and attribute the suppression to galactic shear acting on individual clouds rather than to $Q$ itself; this is consistent with our finding that $Q_\mathrm{g}$ does not track the SFR or SFE across our sample. The measurements support enhanced resistance to axisymmetric fragmentation in the reliably measured systems, associated with their enhanced epicyclic frequencies.
+
+\subsection{Variations of the CO conversion factor}
+\label{subsec:convfactor}
+
+Throughout this work, we have used a Milky-Way-like CO-to-molecules conversion factor, as frequently adopted in the literature \citep[e.g.][]{Sun2018,Liu2021,Maeda2022}. Because $Q_\mathrm{g}\propto\alpha_\mathrm{CO}^{-1}$ (equation~\ref{eq:Qg_tpeak}), the effect of changing the conversion factor is two-sided: adopting a lower $\alpha_\mathrm{CO}$, as can occur in the central molecular zones of LTGs \citep[e.g.][]{Sandstrom2013,Teng2022}, would increase the inferred $Q_\mathrm{g}$, whereas adopting a larger $\alpha_\mathrm{CO}$ would reduce it. Spatial and galaxy-to-galaxy variations in $\alpha_\mathrm{CO}$ therefore remain a systematic uncertainty in the absolute $Q_\mathrm{g}$ values. Five galaxies other than NGC~0383 and NGC~4697 have fiducial median $Q_\mathrm{g}\geq6$ (with the NGC~1574 estimate noise-sensitive), so modest conversion-factor variations alone would not reduce those fiducial medians below unity. The high NGC~4697 upper limit does not establish intrinsic stability. NGC~0383, with a robust median of $1.29$ and a forward-modelled median of $1.85$, would become marginally unstable if its $\alpha_\mathrm{CO}$ were $30$--$85$ per cent above the Galactic value, and is correspondingly sensitive to this assumption. The matched-radius comparison of $\kappa$ with star-forming galaxies is independent of $\alpha_\mathrm{CO}$.
+
+We refer readers to Subsection~4.1 of \citet{Williams2023} for more details of how variations of the conversion factor affect our measured parameters.
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have measured the Toomre stability of the molecular gas discs of seven ETGs using high-angular-resolution ($16$--$71$~pc) ALMA observations from WISDOM together with axisymmetric stellar mass and dynamical models. Our main results are as follows.
+
+\begin{enumerate}
+\item The direct application of a conventional two-fluid (stars plus gas) Toomre parameter to a pressure-supported spheroid is not an appropriate stability diagnostic. For a pressure-supported spheroid, the stellar term approaches the isothermal-sphere value $Q_\ast=4/3.36\approx1.19$ at every radius, and we measure median $Q_\ast=0.99$--$1.11$ in all seven galaxies. The resulting two-fluid $Q_\mathrm{T}$ ($0.66$--$1.08$) reflects the virial balance of the spheroid rather than the state of the gas. We therefore adopt the gas Toomre parameter $Q_\mathrm{g}$, evaluated in the full stellar and SMBH potential, as the appropriate diagnostic.
+
+\item Within the adopted radial interval, fiducial median $Q_\mathrm{g}$ ranges from $1.7$ to $50$, and $Q_\mathrm{g}>1$ in more than $98$ per cent of measured spaxels in each galaxy. Excluding the innermost beam changes the medians by at most $2$ per cent. The NGC~4697 estimate is an upper limit and NGC~1574 is noise-sensitive; excluding both leaves fiducial medians of $1.72$--$16.4$.
+
+\item The inferred median stability is robust to the approximate inclusion of stellar self-gravity within the gas layer and, where the tests yield reliable estimates, to beam smearing. The gas layers are only $\approx1$--$15$~pc thick and contain $\approx1$--$7$ per cent of the stellar column; crediting those stars changes the median stability by at most $16$ per cent in five galaxies and gives nominal medians above $6$ in the remaining two, including the upper-limit case NGC~4697. A forward model of the observations, which reproduces their beam, channel width, noise, and strict masking, shows that the broadening of the lines by beam smearing is largely offset by the clipping of their wings by the masks: in the five galaxies where the model reproduces the data, the corrected medians are $1.85$--$15.3$ ($\geq2.8$ for NGC~3607), within $18$ per cent of the uncorrected values in four of them. Restricting the analysis to spaxels least affected by beam smearing, using a deliberately conservative cut, gives medians of $1.3$--$11$, lower mainly because these spaxels lie at larger radii. NGC~0383 is marginally stable, and NGC~4697, for which neither test is possible, has only an upper limit.
+
+\item At matched physical radii, the ETG epicyclic frequencies exceed the median of PHANGS star-forming galaxies by factors of $3.1$--$5.6$ and those of $95$--$100$ per cent of individual comparison galaxies. Matching the $150$~pc resolution leaves factors of $3.0$--$5.3$; the enhancement persists when enforcing identical radial grid points and restricting the comparison to radii beyond $300$~pc. Excluding NGC~1574 and NGC~4697 leaves essentially the same enhancement. The observed gas properties do not suggest that extreme gas terms are required to explain the inferred stability. The comparison supports a dynamical contribution but does not isolate morphology from stellar mass or central mass concentration.
+
+\item Within individual discs, the integrated CO intensity cancels between $\sigma_\mathrm{g}$ and $\Sigma_\mathrm{g}$, so $Q_\mathrm{g}\propto\kappa/T_\mathrm{peak}$: the potential sets the normalisation and radial trend, while the CO peak brightness accounts for variation at fixed radius for the adopted estimator. $Q_\mathrm{g}$ correlates positively with $\kappa$ in six of the seven galaxies, and the two terms contribute comparably to its spatial variance where this can be decomposed.
+
+\item We detect no statistically significant relation between median $Q_\mathrm{g}$ and either the integrated SFR ($\rho=-0.72$, $p=0.07$) or the indicative SFE ($\rho=+0.61$, $p=0.15$) in this seven-galaxy sample. Any rank trend with SFE is partly built in by the shared dependence of both quantities on the gas content, and a larger sample is needed to test these relations.
+
+\item The optical images provide context for the known stellar bars in NGC~1574, NGC~4429 and NGC~4435 \citep{ZhangWISDOM2025,Davis2018,Liu2021,Coccato2006}. The axisymmetric models cannot isolate the dynamical effects of bars, and the imaging does not establish their absence elsewhere. A quantitative assessment of bar-driven stabilisation would require independent bar-strength measurements and non-axisymmetric modelling.
+
+\end{enumerate}
+
+The reliably measured discs thus show enhanced resistance to local axisymmetric fragmentation, consistent with the dynamical premise of morphological quenching. The centrally concentrated gravitational potentials contribute through the epicyclic frequency, while CO peak brightness accounts for variation at fixed radius for the adopted estimator. The results do not establish that high $Q_\mathrm{g}$ causes inefficient star formation or that morphology alone explains the differences between the samples.
+
+\section*{Acknowledgements}
+
+We thank Michele Cappellari and Brooke Simmons for useful discussions, advice, and comments. JSM was supported by the Oxford Astrophysics Summer Internship Programme and is supported by the Lancaster University Faculty of Science and Technology. MB was supported by STFC consolidated grant ‘Astrophysics at Oxford’ ST/K00106X/1 and ST/W000903/1. JG gratefully acknowledges funding via STFC grant ST/Y001133/1. FL acknowledges funding from the European Research Council’s starting grant ERC StG-101077573 (`ISM-METALS'). ALMA (Atacama Large Millimeter/submillimeter Array) is a partnership of ESO (European Southern Observatory; representing its member states), NSF (National Science Foundation; USA) and NINS (National Institutes of Natural Sciences; Japan), together with NRC (National Research Council; Canada), MOST (Ministry of Science and Technology), ASIAA (Academia Sinica Institute of Astronomy and Astrophysics; Taiwan) and KASI (Korea Astronomy and Space Science Institute; Republic of Korea), in cooperation with the Republic of Chile. The Joint ALMA Observatory is operated by ESO, AUI (Associated Universities, Inc.)/NRAO and NAOJ (National Astronomical Observatory of Japan). This work makes use of the PHANGS-ALMA rotation curves of \citet{Lang2020}. ChatGPT (OpenAI) assisted with manuscript editing, verification-script development and analysis of archived numerical products. The authors are responsible for verifying the scientific results and manuscript content.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section*{Data availability}
+
+The raw data used in this study are all publicly available at \url{https://almascience.eso.org/asax/}. The ALMA project codes (each with the prefix ADS/JAO.ALMA\#) are as follows. For NGC~0383: 2012.1.01092.S, 2015.1.00419.S, 2016.1.00437.S, and 2016.2.00053.S. For NGC~1574: 2015.1.00419.S and 2016.2.00053.S. For NGC~0524: 2015.1.00466.S, 2016.2.00053.S, and 2017.1.00391.S. For NGC~3607: 2015.1.00598.S and 2016.2.00053.S. For NGC~4429: 2013.1.00493.S. For NGC~4435: 2015.1.00598.S and 2016.2.00053.S. For NGC~4697: 2015.1.00598.S. Reduced cubes and maps are available at \url{https://www.canfar.net/storage/vault/list/AstroDataCitationDOI/CISTI.CANFAR/23.0016}. The PHANGS rotation curves are available from \url{https://www.phangs.org/data}.
+
+The scripts underlying this study, including the forward model of Section~\ref{subsubsec:forward}, are available at \url{https://github.com/JasonMakechemu/ToomreQ} and the PHANGS-ALMA pipeline keys for data reduction can be found at \url{https://github.com/thomaswilliamsastro/wisdom_alma_reduction}.
+
+
+%%%%%%%%%%%%%%%%%%%% REFERENCES %%%%%%%%%%%%%%%%%%
+
+\bibliographystyle{mnras}
+\bibliography{wisdom_toomre_refs}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%% APPENDICES %%%%%%%%%%%%%%%%%%%%%
+
+\appendix
+\section{Additional galaxy-by-galaxy stability maps}
+\label{appendix:galaxy_galaxy_measurements}
+
+For completeness, we include here the equivalent of Fig.~\ref{fig:qradially} for the other six galaxies in our sample (Figs~\ref{fig:qradially0383}--\ref{fig:qradially4697}), allowing the galaxy-to-galaxy trends discussed in the main text to be assessed directly.
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_plot_0383.pdf}}
+    \caption{As Fig.~\ref{fig:qradially}, but for NGC~0383.}
+    \label{fig:qradially0383}
+
+\end{figure*}
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_plot_1574.pdf}}
+    \caption{As Fig.~\ref{fig:qradially}, but for NGC~1574. Up to $\approx30$ per cent of the spaxels of this galaxy may be noise features in the strict moment maps (Section~\ref{sec:ObsDataReduc}).}
+    \label{fig:qradially1574}
+
+\end{figure*}
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_plot_3607.pdf}}
+    \caption{As Fig.~\ref{fig:qradially}, but for NGC~3607.}
+    \label{fig:qradially3607}
+
+\end{figure*}
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_plot_4429.pdf}}
+    \caption{As Fig.~\ref{fig:qradially}, but for NGC~4429.}
+    \label{fig:qradially4429}
+
+\end{figure*}
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_plot_4435.pdf}}
+    \caption{As Fig.~\ref{fig:qradially}, but for NGC~4435.}
+    \label{fig:qradially4435}
+
+\end{figure*}
+
+\begin{figure*}
+{\centering\includegraphics[width=\textwidth]{Combined_plot_4697.pdf}}
+    \caption{As Fig.~\ref{fig:qradially}, but for NGC~4697. The effective velocity widths of this galaxy are strongly affected by beam smearing, for which no reliable correction is possible (Table~\ref{tab:robust}), so its $Q_\mathrm{g}$ values should be treated as upper limits.}
+    \label{fig:qradially4697}
+
+\end{figure*}
+
+
+\section{Additional correlations}
+\label{appendix:correlation_plots}
+
+For completeness, we include here the equivalent of Fig.~\ref{fig:qcorrelations} for the other six galaxies in our sample (Figs~\ref{fig:qcorrelations0383}--\ref{fig:qcorrelations4697}), allowing the galaxy-to-galaxy trends discussed in the main text to be assessed directly.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{Combined_correlation_plot ngc0383 full.pdf}
+\caption{Same as Fig.~\ref{fig:qcorrelations}, but for NGC~0383.}
+\label{fig:qcorrelations0383}
+
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{Combined_correlation_plot ngc1574 full.pdf}
+\caption{Same as Fig.~\ref{fig:qcorrelations}, but for NGC~1574.}
+\label{fig:qcorrelations1574}
+
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{Combined_correlation_plot full ngc3607.pdf}
+\caption{Same as Fig.~\ref{fig:qcorrelations}, but for NGC~3607.}
+\label{fig:qcorrelations3607}
+
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{Combined_correlation_plot ngc4429 full.pdf}
+\caption{Same as Fig.~\ref{fig:qcorrelations}, but for NGC~4429.}
+\label{fig:qcorrelations4429}
+
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{Combined_correlation_plot full ngc4435.pdf}
+\caption{Same as Fig.~\ref{fig:qcorrelations}, but for NGC~4435.}
+\label{fig:qcorrelations4435}
+
+\end{figure*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{Combined_correlation_plot ngc4697 full.pdf}
+\caption{Same as Fig.~\ref{fig:qcorrelations}, but for NGC~4697.}
+\label{fig:qcorrelations4697}
+
+\end{figure*}
+
+
+\section{Radial profiles of the stability parameters}
+\label{appendix:q_vs_r}
+
+For completeness, we include here the equivalent of Fig.~\ref{fig:q_vs_r_0524} for the other six galaxies in our sample.
+
+\begin{figure*}
+\centering
+
+\includegraphics[width=0.80\textwidth,height=0.34\textheight,keepaspectratio]{toomre_clean_NGC0383_Q_vs_R.pdf}\\[1em]
+
+\includegraphics[width=0.80\textwidth,height=0.34\textheight,keepaspectratio]{toomre_clean_NGC1574_Q_vs_R.pdf}
+
+\caption{As Fig.~\ref{fig:q_vs_r_0524}, but for NGC~0383 and NGC~1574.}
+\label{fig:q_vs_r_all}
+
+\end{figure*}
+
+\begin{figure*}
+\ContinuedFloat
+\centering
+
+\includegraphics[width=0.80\textwidth,height=0.34\textheight,keepaspectratio]{toomre_clean_NGC3607_Q_vs_R.pdf}\\[1em]
+
+\includegraphics[width=0.80\textwidth,height=0.34\textheight,keepaspectratio]{toomre_clean_NGC4429_Q_vs_R.pdf}
+
+\caption{Continued. NGC~3607 and NGC~4429.}
+
+\end{figure*}
+
+\begin{figure*}
+\ContinuedFloat
+\centering
+
+\includegraphics[width=0.80\textwidth,height=0.34\textheight,keepaspectratio]{toomre_clean_NGC4435_Q_vs_R.pdf}\\[1em]
+
+\includegraphics[width=0.80\textwidth,height=0.34\textheight,keepaspectratio]{toomre_clean_NGC4697_Q_vs_R.pdf}
+
+\caption{Continued. NGC~4435 and NGC~4697.}
+
+\end{figure*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Don't change these lines
+\FloatBarrier
+\onecolumn
+\section{Optical and molecular-gas context}
+\label{app:optical}
+The following figures reproduce the optical and CO context maps and scale-matched optical--stability maps used in the present analysis. Each galaxy has its own projected physical scale; the three stability-context panels for a given galaxy share the same sky-plane field of view. The optical images are qualitative context, not stellar mass maps. The provisional registrations for NGC~1574 and NGC~4429 are described in Section~\ref{sec:optical_registration}.
+
+\begin{center}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC0383_optical_CO.pdf}
+\captionof{figure}{Optical and CO context for NGC~0383 (F814W). Panels (a)--(c): wide-field optical image, central optical image and central image with CO integrated-intensity contours. Panels (d)--(f): CO integrated intensity, relative intensity-weighted line-of-sight velocity and effective line width. Projected physical scale bars and synthesised beams are shown where applicable. The gas panels use the data products of \citet{Williams2023}.}
+\label{fig:opt_co_0383}
+
+\end{center}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC0524_optical_CO.pdf}
+\caption{As Fig.~\ref{fig:opt_co_0383}, for NGC~0524 (F814W).}
+\label{fig:opt_co_0524}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC1574_optical_CO.pdf}
+\caption{As Fig.~\ref{fig:opt_co_0383}, for NGC~1574 (F606W). The residual optical-peak offset is approximately 1.01 arcsec; the optical image is for qualitative context only.}
+\label{fig:opt_co_1574}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC3607_optical_CO.pdf}
+\caption{As Fig.~\ref{fig:opt_co_0383}, for NGC~3607 (F555W).}
+\label{fig:opt_co_3607}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC4429_optical_CO.pdf}
+\caption{As Fig.~\ref{fig:opt_co_0383}, for NGC~4429 (F606W). The optical image uses the provisional Gaia-based translation.}
+\label{fig:opt_co_4429}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC4435_optical_CO.pdf}
+\caption{As Fig.~\ref{fig:opt_co_0383}, for NGC~4435 (F814W).}
+\label{fig:opt_co_4435}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC4697_optical_CO.pdf}
+\caption{As Fig.~\ref{fig:opt_co_0383}, for NGC~4697 (F850LP).}
+\label{fig:opt_co_4697}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC0524_structure_Q.pdf}
+\caption{Scale-matched optical and gaseous stability maps for NGC~0524 (F814W). From left to right: optical image, unsharp-mask ratio $I/I_\mathrm{smooth}$ (Gaussian smoothing with standard deviation $0.5$ arcsec, or $0.2$ arcsec for NGC~1574), and $Q_\mathrm{g}$. The panels share a north-up, east-left sky-plane field of view for each galaxy. The analysis centre, optical peak, projected analysis boundary and synthesised beam are indicated where applicable; blank regions denote unavailable or masked data.}
+\label{fig:opt_q_0524}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC0383_structure_Q.pdf}
+\caption{As Fig.~\ref{fig:opt_q_0524}, for NGC~0383 (F814W).}
+\label{fig:opt_q_0383}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC1574_structure_Q.pdf}
+\caption{As Fig.~\ref{fig:opt_q_0524}, for NGC~1574 (F606W). The residual optical-peak offset is approximately 1.01 arcsec; the optical image is for qualitative context only.}
+\label{fig:opt_q_1574}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC3607_structure_Q.pdf}
+\caption{As Fig.~\ref{fig:opt_q_0524}, for NGC~3607 (F555W).}
+\label{fig:opt_q_3607}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC4429_structure_Q.pdf}
+\caption{As Fig.~\ref{fig:opt_q_0524}, for NGC~4429 (F606W). The optical image uses the provisional Gaia-based translation.}
+\label{fig:opt_q_4429}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC4435_structure_Q.pdf}
+\caption{As Fig.~\ref{fig:opt_q_0524}, for NGC~4435 (F814W).}
+\label{fig:opt_q_4435}
+
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{NGC4697_structure_Q.pdf}
+\caption{As Fig.~\ref{fig:opt_q_0524}, for NGC~4697 (F850LP). The gas stability estimates are upper limits owing to beam smearing.}
+\label{fig:opt_q_4697}
+
+\end{figure}
+
+\FloatBarrier
+\end{document}
+
+% End of mnras_template.tex

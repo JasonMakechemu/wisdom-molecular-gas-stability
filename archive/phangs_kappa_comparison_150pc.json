@@ -1,0 +1,88 @@
+{
+  "rows": [
+    {
+      "galaxy": "NGC0383",
+      "window_lo_pc": 150.0,
+      "window_hi_pc": 1061.1,
+      "kappa_ETG_150pc": 1.416557659856157,
+      "N_grid": 24,
+      "N_PHANGS": 68,
+      "kappa_PHANGS_median": 0.3007941336332114,
+      "ratio": 4.709392576065025,
+      "frac_PHANGS_below": 1.0
+    },
+    {
+      "galaxy": "NGC0524",
+      "window_lo_pc": 150.0,
+      "window_hi_pc": 903.6,
+      "kappa_ETG_150pc": 1.7388173343175175,
+      "N_grid": 24,
+      "N_PHANGS": 68,
+      "kappa_PHANGS_median": 0.3294267011329144,
+      "ratio": 5.278313288927826,
+      "frac_PHANGS_below": 1.0
+    },
+    {
+      "galaxy": "NGC1574",
+      "window_lo_pc": 150.0,
+      "window_hi_pc": 187.1,
+      "kappa_ETG_150pc": 2.6878546977322095,
+      "N_grid": 13,
+      "N_PHANGS": 65,
+      "kappa_PHANGS_median": 0.533282064317473,
+      "ratio": 5.0402120708340155,
+      "frac_PHANGS_below": 1.0
+    },
+    {
+      "galaxy": "NGC3607",
+      "window_lo_pc": 150.0,
+      "window_hi_pc": 1268.4,
+      "kappa_ETG_150pc": 1.3213113315115035,
+      "N_grid": 24,
+      "N_PHANGS": 68,
+      "kappa_PHANGS_median": 0.27739713533659827,
+      "ratio": 4.7632479329975865,
+      "frac_PHANGS_below": 1.0
+    },
+    {
+      "galaxy": "NGC4429",
+      "window_lo_pc": 150.0,
+      "window_hi_pc": 467.9,
+      "kappa_ETG_150pc": 1.461517080490704,
+      "N_grid": 24,
+      "N_PHANGS": 65,
+      "kappa_PHANGS_median": 0.44344027206198106,
+      "ratio": 3.2958600573076122,
+      "frac_PHANGS_below": 0.9846153846153847
+    },
+    {
+      "galaxy": "NGC4435",
+      "window_lo_pc": 150.0,
+      "window_hi_pc": 332.2,
+      "kappa_ETG_150pc": 1.406755526543222,
+      "N_grid": 23,
+      "N_PHANGS": 65,
+      "kappa_PHANGS_median": 0.4676393509515693,
+      "ratio": 3.008206053833377,
+      "frac_PHANGS_below": 0.9538461538461539
+    },
+    {
+      "galaxy": "NGC4697",
+      "window_lo_pc": 150.0,
+      "window_hi_pc": 326.2,
+      "kappa_ETG_150pc": 1.4950189254146786,
+      "N_grid": 23,
+      "N_PHANGS": 65,
+      "kappa_PHANGS_median": 0.4713542837208308,
+      "ratio": 3.171752070678399,
+      "frac_PHANGS_below": 0.9538461538461539
+    }
+  ],
+  "matched_window_test": {
+    "N_ETG": 7,
+    "mean_percentile": 0.9762397023266589,
+    "min_percentile": 0.9538461538461539,
+    "p_one_sided": 6.985844020354277e-10,
+    "excluded": []
+  }
+}

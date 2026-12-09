@@ -1,0 +1,80 @@
+{
+  "galaxy": "NGC3607",
+  "chan_kms": 1.905459629973,
+  "cos_i": 0.6946583704589973,
+  "cos_i_ellipse": 0.6951394682664102,
+  "vsys": 953.9668513140952,
+  "vel_amplitude": -0.9424538334862026,
+  "vel_rms": 17.106269559942255,
+  "pa_offset_best": -2.0,
+  "amp_at_best_pa": 0.9432177217720553,
+  "smearing": {
+    "N_spax": 4710,
+    "median_sigma_EW_obs": 4.227849006652832,
+    "median_sigma_floor_model": 3.892698645591736,
+    "median_sigma_bs_model": 3.81775414788876,
+    "median_sigma_bs_eq12": 7.208870982257126,
+    "frac_unresolved": 0.33121019108280253,
+    "median_correction_factor": 0.5467668105605432,
+    "median_sigma_int": 2.6438737767632574,
+    "median_sigma_int_resolved": 3.1864132153019287,
+    "median_Qg": 6.162645453593619,
+    "median_Qg_fm": 2.775573766774096,
+    "median_Qg_fm_resolved": 3.9188584299538283,
+    "frac_Qg_fm_below_1": 0.2445859872611465,
+    "model_masked_like_data": true,
+    "cube_rms_K": 0.1392830949693918,
+    "masked_channels_data_vs_model": [
+      8.0,
+      7.333333333333333
+    ],
+    "Qg_fm_is_lower_bound_where_unresolved": true
+  },
+  "kappa150": {
+    "n_rings": 9,
+    "R_rings": [
+      99.3,
+      216.4,
+      362.7,
+      526.6,
+      675.0,
+      823.2,
+      952.0,
+      1124.5,
+      1231.7
+    ],
+    "V150": [
+      154.4,
+      245.0,
+      320.8,
+      363.7,
+      378.2,
+      381.5,
+      382.5,
+      380.1,
+      378.8
+    ],
+    "V_model": [
+      192.2,
+      268.3,
+      335.8,
+      370.1,
+      381.0,
+      383.0,
+      382.3,
+      380.6,
+      379.1
+    ],
+    "kappa150": [
+      2.775,
+      1.993,
+      1.487,
+      1.083,
+      0.829,
+      0.665,
+      0.566,
+      0.469,
+      0.427
+    ]
+  }
+}

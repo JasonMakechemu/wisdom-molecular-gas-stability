@@ -1,0 +1,68 @@
+{
+  "Q_vs_sigma_EW": {
+    "N": 7,
+    "pearson_r": 0.22168108133117886,
+    "pearson_p": 0.6328410225209241,
+    "spearman_rho": 0.3571428571428572,
+    "spearman_p": 0.43161135203832796,
+    "kendall_tau": 0.23809523809523814,
+    "kendall_p": 0.5619047619047619,
+    "log_pearson_r": 0.29407176569453913,
+    "log_pearson_p": 0.5220716267753654,
+    "loo_spearman_min": 0.08571428571428573,
+    "loo_spearman_max": 0.6
+  },
+  "Q_vs_Sigma_g": {
+    "N": 7,
+    "pearson_r": -0.434028114301818,
+    "pearson_p": 0.3305653611909941,
+    "spearman_rho": -0.42857142857142866,
+    "spearman_p": 0.3373683110858241,
+    "kendall_tau": -0.23809523809523814,
+    "kendall_p": 0.5619047619047619,
+    "log_pearson_r": -0.5336430021765811,
+    "log_pearson_p": 0.21733944827883986,
+    "loo_spearman_min": -0.7142857142857143,
+    "loo_spearman_max": -0.08571428571428573
+  },
+  "Q_vs_kappa": {
+    "N": 7,
+    "pearson_r": 0.2510483456812851,
+    "pearson_p": 0.5871096140772945,
+    "spearman_rho": 0.6071428571428572,
+    "spearman_p": 0.14823116148116158,
+    "kendall_tau": 0.4285714285714286,
+    "kendall_p": 0.2388888888888889,
+    "log_pearson_r": 0.5173189804661015,
+    "log_pearson_p": 0.23440633400118674,
+    "loo_spearman_min": 0.4285714285714286,
+    "loo_spearman_max": 0.7714285714285715
+  },
+  "Q_vs_SFR": {
+    "N": 7,
+    "pearson_r": -0.5431138448843439,
+    "pearson_p": 0.20771762578039918,
+    "spearman_rho": -0.7207499701564473,
+    "spearman_p": 0.06763499473028159,
+    "kendall_tau": -0.5855400437691199,
+    "kendall_p": 0.06831386315089874,
+    "log_pearson_r": -0.7680157561777776,
+    "log_pearson_p": 0.04373984992400906,
+    "loo_spearman_min": -0.8857142857142858,
+    "loo_spearman_max": -0.550782483869826
+  },
+  "Q_vs_SFE": {
+    "N": 7,
+    "pearson_r": 0.06866772669111325,
+    "pearson_p": 0.8837006901308357,
+    "spearman_rho": 0.6071428571428572,
+    "spearman_p": 0.14823116148116158,
+    "kendall_tau": 0.5238095238095238,
+    "kendall_p": 0.1361111111111111,
+    "log_pearson_r": 0.5368429078542628,
+    "log_pearson_p": 0.2140653613327816,
+    "loo_spearman_min": 0.3714285714285715,
+    "loo_spearman_max": 0.8285714285714287
+  },
+  "primary_Q": "Qg"
+}
