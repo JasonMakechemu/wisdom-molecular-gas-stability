@@ -80,7 +80,7 @@ The quick start uses the supplied derived products. Reproducing the full analysi
 - The seven original galaxy script pairs have import-compatible filenames. The shared Toomre correction module is version 3 with a corrected gas-mask docstring.
 - The PHANGS driver reports descriptive capped ranks. Its common comparison window covers 150–450 pc and requires full coverage and a disc-radius cut. The original per-galaxy comparison and 150–500 pc plotting band are retained. To rerun the driver, copy `inputs/` to a scratch directory and run `python phangs_kappa.py` there. The driver writes to its working directory. [PHANGS driver](inputs/phangs_kappa.py).
 - The forward-model script reports the fraction below unity among finite corrected values, the finite coverage and the original all-fiducial denominator. [Forward model](inputs/forward_model_smearing.py).
-- The forward-model summaries in `inputs/` retain their original fractions. The Q3D folders in `inputs/` contain exploratory products outside the manuscript audits.
+- The forward-model summaries in `inputs/` retain their original fractions.
 
 </details>
 
