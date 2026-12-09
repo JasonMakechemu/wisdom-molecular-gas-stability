@@ -9,7 +9,7 @@ Reproduce the manuscript’s statistics and correlation plots from the archived 
 | :---: | :---: | :---: |
 | **7** | **16–71 pc** | **32,801** |
 
-> **From the manuscript.** Fiducial median gas Toomre values span 1.7–50 within the adopted disc boundaries and outside the black-hole spheres of influence. In the beam-smearing sensitivity analysis, NGC 0383 is marginally stable and the NGC 4697 estimate is an upper limit. [Read the manuscript source](manuscript/ToomreQ.tex).
+> **From the study.** Fiducial median gas Toomre values span 1.7–50 within the adopted disc boundaries and outside the black-hole spheres of influence. In the beam-smearing sensitivity analysis, NGC 0383 is marginally stable and the NGC 4697 estimate is an upper limit.
 
 ## Quick start
 
@@ -51,16 +51,29 @@ Compare the regenerated tables with the [reference results](results/) and use th
 | [`code/`](code/) | Verification and correlation plotting scripts |
 | [`inputs/`](inputs/) | Galaxy-specific scripts, maps, spaxel arrays, MGE parameters, PHANGS rotation curves and forward-model products |
 | [`results/`](results/) | Reference audit tables and [verification manifest](results/manifest.json) |
-| [`manuscript/`](manuscript/) | LaTeX source, bibliography and MNRAS styles |
 | [`archive/`](archive/) | Original script snapshots and historical comparison outputs |
 
 ## Data and methods
 
 The quick start uses the supplied derived products. Reproducing the full analysis from the original observations requires the FITS cubes, moment maps, strict masks, MGE and model-perturbation workflow, and optical images and registration tools. The full FITS and JAM pipelines were outside the verification run. See the [full pipeline dependency list](requirements_full_pipeline.txt) for additional packages. The original versions of those packages are undocumented.
 
-- **Observations.** The manuscript lists project identifiers and published sources. Data are available through the [ALMA Science Archive](https://almascience.eso.org/asax/), [CANFAR](https://www.canfar.net/storage/vault/list/AstroDataCitationDOI/CISTI.CANFAR/23.0016) and [PHANGS](https://www.phangs.org/data).
+- **Observations.** Use the project codes below for raw ALMA observations. Reduced cubes and maps are available from CANFAR, and PHANGS provides the comparison rotation curves. [ALMA Science Archive](https://almascience.eso.org/asax/) · [CANFAR](https://www.canfar.net/storage/vault/list/AstroDataCitationDOI/CISTI.CANFAR/23.0016) · [PHANGS](https://www.phangs.org/data)
 - **Uncertainties.** The archive includes epicyclic-frequency uncertainty maps. Recreating the original perturbations would require the individual Monte Carlo draws.
-- **Manuscript.** The LaTeX source includes a cached bibliography. Compiling it requires the figure assets from the separate Overleaf project. The full manuscript compilation was outside the verification run.
+
+<details>
+<summary>ALMA project codes by galaxy</summary>
+
+| Galaxy | ALMA project codes |
+| --- | --- |
+| NGC 0383 | `2012.1.01092.S`, `2015.1.00419.S`, `2016.1.00437.S`, `2016.2.00053.S` |
+| NGC 0524 | `2015.1.00466.S`, `2016.2.00053.S`, `2017.1.00391.S` |
+| NGC 1574 | `2015.1.00419.S`, `2016.2.00053.S` |
+| NGC 3607 | `2015.1.00598.S`, `2016.2.00053.S` |
+| NGC 4429 | `2013.1.00493.S` |
+| NGC 4435 | `2015.1.00598.S`, `2016.2.00053.S` |
+| NGC 4697 | `2015.1.00598.S` |
+
+</details>
 
 <details>
 <summary>Pipeline provenance and PHANGS rerun</summary>
@@ -74,4 +87,6 @@ The quick start uses the supplied derived products. Reproducing the full analysi
 
 ## Citation and reuse
 
-Refer to the manuscript for the author list, study title and data references. The WISDOM series number is provisional. A repository-wide licence has yet to be assigned. Consult the original data providers for their reuse terms. [Manuscript source](manuscript/ToomreQ.tex).
+Jason Shingirai Makechemu, Thomas G. Williams, Martin Bureau, Jindra Gensior, Fu-Heng Liang, Timothy A. Davis, Pandora Dominiak, Jacob S. Elford, Federico Lelli, Lijie Liu and Ilaria Ruffa. *WISDOM Project — Dynamical stability of molecular gas discs in seven early-type galaxies.*
+
+The WISDOM series number is provisional. A repository-wide licence has yet to be assigned. Consult the original data providers for their reuse terms.
